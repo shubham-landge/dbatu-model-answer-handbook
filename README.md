@@ -3,6 +3,8 @@
 A prompt for making **labelled practice model-answer scripts** ("Model Answer – Practice Copy" on every page) for DBATU engineering exam papers. Use it with a cloud AI tool that can browse the web.
 
 ## How to use
+**On a phone:** see [MOBILE.md](MOBILE.md) or the mobile page https://shubham-landge.github.io/dbatu-model-answer-handbook/ (copy buttons, setup for ChatGPT, Claude and Gemini).
+
 1. Open a chat in a cloud AI tool with web browsing (and code execution, if available).
 2. Attach the question paper, then paste **[`prompt/core-v12.md`](prompt/core-v12.md)**. Edit only its SETTINGS block.
 3. The tool fetches the one subject entry it needs from `subjects/`, plus the official syllabus and authorised textbook sources from the links in Part R.
@@ -27,6 +29,9 @@ Files land in `runs/<paper>-<time>/` with `run-log.md`. `--dry-run` checks the i
 | `subjects/<ID>.md` | One Part D subject entry per file (units, books, must-draw figures, checklists, common mistakes); see [`subjects/INDEX.md`](subjects/INDEX.md) |
 | `full/handbook-v12-full.md` | Everything in one file, for tools that accept very long input |
 | `tools/autorun.py` | Hands-off runner: paper in, PDFs out |
+| `prompt/launcher.md` | 1.3k-character prompt that makes the app open the full prompt from its link (for phones) |
+| `.github/workflows/autorun.yml` | Runs `autorun.py` on GitHub, started from the GitHub app |
+| `docs/index.html` | The mobile page |
 | `tools/check_links.py` | Re-checks every link; run it each semester |
 
 ## Sources and rules

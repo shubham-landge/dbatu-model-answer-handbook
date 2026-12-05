@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Answer Prompt</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --muted:#5f5f5a; --line:#e2e2dc; --accent:#1f5fbf; --ok:#1d7a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141413; --card:#1f1f1d; --ink:#ececea; --muted:#a3a39d; --line:#33332f; --accent:#7aa7ff; --ok:#5fcf86; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:0 0 14px; }
+  h2 { font-size:1.05rem; margin:0 0 8px; }
+  ol { margin:0; padding-left:20px; } li { margin:4px 0; }
+  button { width:100%; font:inherit; font-weight:600; padding:14px; border-radius:10px; border:0; background:var(--accent); color:#fff; margin-top:10px; }
+  button.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  .status { min-height:1.4em; color:var(--ok); font-size:.9rem; margin-top:6px; }
+  details { border-top:1px solid var(--line); padding-top:10px; margin-top:10px; }
+  summary { font-weight:600; cursor:pointer; }
+  code { font-size:.88em; background:var(--line); padding:1px 5px; border-radius:4px; word-break:break-all; }
+  .note { color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Model Answer Prompt (DBATU)</h1>
+  <p class="sub">Practice model-answer scripts from a question-paper photo, on ChatGPT, Claude or Gemini, from your phone.</p>
+
+  <div class="card">
+    <h2>1 · Quick start (any app)</h2>
+    <ol>
+      <li>Open a new chat in ChatGPT, Claude or Gemini. Turn on web search and code/file tools if the app has them.</li>
+      <li>Attach the question-paper photo or PDF.</li>
+      <li>Tap <b>Copy short prompt</b>, paste it into the chat, send.</li>
+      <li>If the app says <i>CANNOT READ INSTRUCTIONS</i>, tap <b>Copy full prompt</b> and paste that instead.</li>
+      <li>If a reply gets cut off, type <code>continue</code>.</li>
+    </ol>
+    <button data-raw="prompt/launcher.md">Copy short prompt</button>
+    <button class="secondary" data-raw="prompt/core-v12.md">Copy full prompt (~100k characters)</button>
+    <div class="status" id="status" role="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Set up once, then just attach a photo</h2>
+    <p class="note">Best on mobile: the instructions live in a project, so each paper needs only the photo and one word.</p>
+    <details><summary>Claude: Project</summary>
+      <ol>
+        <li>On claude.ai (Chrome, desktop view) create a Project.</li>
+        <li>Add <b>core-v12.md</b> to Project knowledge (download it with the link below).</li>
+        <li>Paste the short prompt into Project instructions.</li>
+        <li>Settings → turn on <b>code execution and file creation</b> and web search.</li>
+        <li>In the Claude app: open the project, attach the photo, type <code>start</code>.</li>
+      </ol></details>
+    <details><summary>ChatGPT: Project (or custom GPT)</summary>
+      <ol>
+        <li>Create a Project, add <b>core-v12.md</b> as a project file.</li>
+        <li>Paste the short prompt into the project instructions, plus: <i>"Before anything else, open core-v12.md with Python and print it in parts until you have read all of it."</i></li>
+        <li>In the ChatGPT app: open the project, attach the photo, type <code>start</code>. PDFs come back as download links.</li>
+      </ol></details>
+    <details><summary>Gemini: Gem</summary>
+      <ol>
+        <li>On gemini.google.com create a Gem. Paste the short prompt as its instructions and add <b>core-v12.md</b> as a file.</li>
+        <li>In the Gemini app: open the Gem, attach the photo, type <code>start</code>.</li>
+        <li>If Gemini cannot make a PDF file, it gives print-ready HTML or text; save it as PDF with Chrome → Share → Print.</li>
+      </ol></details>
+    <button class="secondary" onclick="location.href='https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/prompt/core-v12.md'">Open core-v12.md (to download)</button>
+  </div>
+
+  <div class="card">
+    <h2>3 · Fully hands-off (no chat)</h2>
+    <p class="note">GitHub app → this repository → <b>Actions</b> → <i>Make model answers (autorun)</i> → <b>Run workflow</b>. Paste the paper link, wait, then download the PDFs from the run's <b>Artifacts</b>. Needs an Anthropic API key saved once as the repository secret <code>ANTHROPIC_API_KEY</code>; each run is billed to that key.</p>
+    <button class="secondary" onclick="location.href='https://github.com/shubham-landge/dbatu-model-answer-handbook/actions/workflows/autorun.yml'">Open the workflow</button>
+  </div>
+
+  <p class="note">Every page says "Model Answer – Practice Copy". Scripts are for practice and teacher training, not for submitting as anyone's exam answers.</p>
+</main>
+<script>
+  // Texts are fetched on page load, so the tap itself copies at once (phones block copying after a delay).
+  const RAW = "https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/";
+  const status = document.getElementById("status");
+  const cache = {};
+  document.querySelectorAll("button[data-raw]").forEach(btn => {
+    const path = btn.dataset.raw;
+    cache[path] = fetch(RAW + path, {cache: "no-store"}).then(r => r.ok ? r.text() : null).catch(() => null);
+    btn.addEventListener("click", async () => {
+      const text = await cache[path];
+      if (!text) { location.href = RAW + path; return; }
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+        ta.remove();
+      }
+      if (ok) status.textContent = "Copied " + text.length.toLocaleString() + " characters. Paste it into the chat.";
+      else { status.textContent = "Copy blocked: opening the text. Select all and copy."; location.href = RAW + path; }
+    });
+  });
+</script>
+</body>
+</html>

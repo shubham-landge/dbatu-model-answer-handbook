@@ -1,0 +1,52 @@
+name: Make model answers (autorun)
+
+# Start from the GitHub mobile app or github.com on a phone:
+# Actions tab → "Make model answers (autorun)" → Run workflow.
+# Needs the repository secret ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      paper:
+        description: "Paper: a link (PDF/JPG/PNG, Google Drive 'anyone with link' works) or a path in this repo, e.g. papers/ds-w2025.pdf"
+        required: true
+      scripts:
+        description: "Number of scripts (2–4)"
+        default: "2"
+      profiles:
+        description: "Profiles, e.g. Topper, Good, Average (blank = prompt default)"
+        default: ""
+      max_rounds:
+        description: "Max API rounds (cost cap)"
+        default: "40"
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "anthropic>=2.14"
+      - name: Run until the PDFs are done
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PAPER: ${{ inputs.paper }}
+          SCRIPTS: ${{ inputs.scripts }}
+          PROFILES: ${{ inputs.profiles }}
+          ROUNDS: ${{ inputs.max_rounds }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "::error::Add the ANTHROPIC_API_KEY repository secret first"; exit 1; fi
+          python3 tools/autorun.py "$PAPER" --prompt prompt/core-v12.md --scripts "$SCRIPTS" \
+            --profiles "$PROFILES" --max-rounds "$ROUNDS" --out out
+      - name: Upload the PDFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-answers
+          path: out/
+          if-no-files-found: warn

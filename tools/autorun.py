@@ -11,6 +11,7 @@ Usage:
     python3 tools/autorun.py paper.pdf                       # PDF, JPG or PNG
     python3 tools/autorun.py paper.jpg --scripts 3 --profiles "Topper, Good, Average"
     python3 tools/autorun.py paper.pdf --dry-run             # check inputs, no API call
+    python3 tools/autorun.py "https://…/paper.pdf"           # a link works too (incl. Google Drive share links)
 
 Cost: one run is long (research, several scripts, rendering). --max-rounds caps it.
 """
@@ -21,6 +22,7 @@ import base64
 import json
 import mimetypes
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -52,6 +54,26 @@ NUDGE = ("continue — this is an unattended run. Do not stop or summarise. Read
 NUDGE_FILES = ("The final files did not come back as downloadable files. In one code-execution "
                "command, copy every final PDF and report into $OUTPUT_DIR (or ./outputs if unset) "
                "and run `ls -la` on that folder. Then end with the AUTORUN-COMPLETE line again.")
+
+
+MAGIC = {b"%PDF": ".pdf", b"\x89PNG": ".png", b"\xff\xd8\xff": ".jpg", b"RIFF": ".webp"}
+
+
+def fetch_paper(url: str, folder: Path) -> Path:
+    """Download a paper from a link (Google Drive share links are converted to direct downloads)."""
+    m = re.search(r"drive\.google\.com/(?:file/d/|open\?id=|uc\?.*id=)([\w-]+)", url)
+    if m:
+        url = f"https://drive.google.com/uc?export=download&id={m.group(1)}"
+    req = urllib.request.Request(url, headers={"User-Agent": "autorun/1.0"})
+    with urllib.request.urlopen(req, timeout=120) as r:  # noqa: S310 (link given by the user)
+        data = r.read(40_000_000)
+    ext = next((e for k, e in MAGIC.items() if data.startswith(k)), None)
+    if not ext:
+        sys.exit("The link did not return a PDF or image (for Google Drive, share it as 'Anyone with the link').")
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"paper{ext}"
+    path.write_bytes(data)
+    return path
 
 
 def load_prompt(src: str) -> str:
@@ -111,7 +133,7 @@ def download(client, file_id: str, out: Path) -> str | None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("paper", type=Path)
+    ap.add_argument("paper", help="paper file (PDF/JPG/PNG/WEBP) or a link to one")
     ap.add_argument("--prompt", default=CORE_URL, help="core prompt path or URL (default: repo core-v12)")
     ap.add_argument("--scripts", type=int, default=2)
     ap.add_argument("--profiles", default="")
@@ -123,6 +145,9 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
+    if args.paper.startswith(("http://", "https://")):
+        args.paper = fetch_paper(args.paper, Path("runs") / "_downloads")
+    args.paper = Path(args.paper)
     if not args.paper.is_file():
         sys.exit(f"Paper not found: {args.paper}")
     prompt = load_prompt(args.prompt)
