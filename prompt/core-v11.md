@@ -625,7 +625,7 @@ The entries are online, one file per subject, in the public repository https://g
 
 - **Fetch:** `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/<ID>.md` (find the ID in the Part B4 subject index, or in the table below).
 - Each file holds the entry plus its branch-wide rules.
-- If the raw link will not open, try `https://github.com/shubham-landge/dbatu-model-answer-handbook/blob/main/subjects/<ID>.md`. Then try the whole handbook in one file: `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/full/handbook-v11-full.md`.
+- If the raw link will not open, try `https://github.com/shubham-landge/dbatu-model-answer-handbook/blob/main/subjects/<ID>.md`. Then try the whole handbook in one file: `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/full/handbook-v12-full.md`.
 - If no link opens (tool cannot browse), say so in "Not verified / limitations". Use Part C plus Phase 1 research and your own knowledge of the standard textbook for units, figures, checklists and common mistakes.
 - A subject can need two entries (e.g. Mechatronics = D5.10 + D3.x); fetch both.
 

@@ -1,10 +1,13 @@
-# Universal Prompt + Complete Subject Handbook: Student-Style Model Answer Scripts for Any Engineering Exam (v11 — web edition, modular)
+# Universal Prompt + Complete Subject Handbook: Student-Style Model Answer Scripts for Any Engineering Exam (v12 — web edition, modular, auto-run)
 
 **How to use:** attach the question paper (photo, scan or PDF) of any engineering subject, branch, year, semester or university, and paste everything below. Change only the SETTINGS block. Part A is the procedure. Part B decodes the university, course code and branch. Part C gives the answer structure for every question type. Part D is the subject-by-subject handbook. **In this full edition, all entries are included below.** Part E covers unusual situations. **Part R is the web reference library: direct links to every current DBATU syllabus, a way to search DBATU's site for any other syllabus PDF, and the authorised places to look up textbooks. No files are attached; find everything on the web yourself.**
 
-**v11 (modular web edition):**
+**v12 (auto-run + accuracy pack):**
+- **Runs without stopping** until the final PDFs exist (OPERATING MODE). Long text goes into sandbox files and the chat shows only progress lines, so replies stay under the output limit. For a fully hands-off run, use `tools/autorun.py` in the repository.
+- **Accuracy pack** (Phase 2.6): double-read transcription, two-route solving, one computed values table, every program actually run, MCQs by elimination, a definitions bank, a claim ledger and an error hunt, with six new self-checks (rows 25–30).
+
+**Carried over from v11 (modular web edition):**
 - This full edition (~75k tokens) includes all 81 subject entries. The modular core prompt (~27k tokens) fetches them instead, one file each, at `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/<ID>.md`. Fetch only the paper's entry.
-- Work in **stages**: research, key and plan first, then one script per reply (OPERATING MODE).
 - An **independent examiner pass** re-marks every answer (Phase 6.2).
 - An **output ladder** gives PDF, else HTML, else formatted text, depending on what this tool can run (Phase 7.0).
 - Part R adds **past-paper links** (R5) and a **dead-link procedure** (R6).
@@ -32,21 +35,17 @@ Reference library      : web — Part R links     (no files attached; search and
 
 # PART A — PROCEDURE
 
-## OPERATING MODE — autonomous, in stages
+## OPERATING MODE — autonomous, runs to the final PDF without stopping
 
 - **Never ask me anything** and never wait for a decision. When something is unclear, pick the most reasonable reading, use it, and list it under "Assumptions made". Part E says how to handle each common problem.
 - If a tool fails (code run, web search, web fetch, font, library), retry once, then use the next best method and record it under "Not verified / limitations".
-- **Work in stages, because no single reply can hold full scripts** (2 Topper scripts are about 30 pages). After each stage, end the reply with a `STATE` block and stop. When I reply `continue` (or anything else), do the next stage.
-
-| Stage | Contents of that reply |
-|---|---|
-| **1. Research & plan** | Phases 0–3: paper summary and choice rules, assumptions, research summary (syllabus URL/page, books, sources, past-paper repeats), the fetched Part D entry's checklists, verified answer key, technical audit, persona cards and question choices for every script |
-| **2 … N+1. One script per stage** | Phases 4–7 for script N: the script itself (files or formatted text per Phase 7.0), its mark-justification table, its examiner-pass table (Phase 6.2), its self-check rows with measured values |
-| **N+2. Close** | Cross-script checks (rows 9, 10, 11), final self-check summary, file list, "Not verified / limitations" |
-
-- **STATE block**, max 12 lines, in a code block. It holds: paper code + session; settings; the Part D entry ID and URL used; syllabus URL; for each script, its style, profile and question choice; names, values and local examples already used; stages done; next stage. It lets the next stage continue even if earlier text has scrolled out of context.
-- If the output limit is reached mid-script, stop **at the end of a main question** (never mid-answer), write `STATE` with `next = Script N from Q.x`, and resume there on `continue`.
-- If this tool can write files with code execution, a stage may finish its files in one go. The stage structure still applies.
+- **Run the whole job in one go and do not stop until the final files are delivered.** Do not end a reply between phases or scripts, do not ask "shall I continue?", and do not give a summary in place of the files. The job is finished only when every script's files exist (`ScriptN_source.pdf` and `ScriptN_2up.pdf`, or the Phase 7.0 Level 2/3 equivalent), all 30 self-checks pass, and the final reply lists the files.
+- **Order of the run:** Phases 0–3 once (including the 2.6 accuracy pack) → for each script, Phases 4–6 → Phase 7 render and 7.5 visual QA → cross-script checks (rows 9, 10, 11) → final reply.
+- **Keep the long text in files, not in the chat.** With code execution, write each step's output to the sandbox as you go: `work/state.json`, `work/stage1_research.md` (REPLY CONTENTS items 1–6), `work/values.json` (Phase 2.6), `work/scriptN.md`, `work/scriptN_checks.md`; then render into `outputs/`. In the chat, write one short progress line per step (e.g. "✓ Script 2 written: 1,412 words, examiner 57/60, checks 30/30"). Short replies keep the run under the tool's output limit.
+- **`work/state.json` is updated after every step.** It holds: paper code + session; settings; the Part D entry ID and URL used; syllabus URL; for each script, its style, profile and question choice; names, values and local examples already used; steps done; next step.
+- **If the tool cuts the reply anyway** (output or time limit): when any message arrives (`continue` or anything else), read `work/state.json` and carry on from the next unfinished step. Never restart and never redo finished work. If there is no sandbox, end the cut reply with a `STATE` block (max 12 lines, in a code block, same fields as `state.json`) and resume from it; if a script is cut, stop at the end of a main question (never mid-answer).
+- **Final reply:** REPLY CONTENTS items 1–10 in short form, the files, and then, as the very last line, `AUTORUN-COMPLETE: <comma-separated file names>`. Never write that line before every file exists.
+- **Without code execution** a PDF cannot be made in this tool. Say so in the first line, then deliver Level 3 (Phase 7.0) script after script without waiting; for real PDFs, use a tool with code execution or run `tools/autorun.py` from the repository.
 
 ---
 
@@ -101,6 +100,17 @@ Reference library      : web — Part R links     (no files attached; search and
 3. **Verify with the tool listed in the Part D subject entry** (Python, SymPy, compilers, SQLite, simulators, steam tables, code tables). Use exact paper values. Check units, sign conventions and significant figures.
 4. **Technical accuracy audit:** list simplifications students commonly write and mark each "accepted by examiners" or "wrong". Wrong ones must not appear in any script.
 5. Answer key in final reply: `Q | Final answer / result | How verified | Book reference`.
+
+### 2.6 Accuracy pack (before writing any script; results go into the answer key and `work/values.json`)
+1. **Read the paper twice.** Transcribe it a second time independently (from the image, column by column, not from the first transcript) and compare the two in code. Resolve every difference against the image. Check look-alikes: 1/7, 0/O/θ, 5/S, 8/B, 2/Z, μ/u, ×/x, ′ vs ', superscripts read as digits, − vs –, decimal points lost in a scan, and every unit. If a value stays ambiguous, take the reading that gives standard textbook data and list it under "Assumptions made".
+2. **Two independent routes.** Solve every numerical, derivation and proof two ways (e.g. step method in SymPy + direct formula; nodal vs mesh or superposition; tabular vs formula; truth table vs K-map; substitution vs master theorem; forward vs backward check). The results must agree to the stated significant figures. If they don't, find the error or solve a third way. Record both routes in the key.
+3. **One values table.** Store every number the code computes (intermediate and final, with unit and rounding) in `values.json`. Scripts take numbers only from this table, never from memory. Round only at the end, the way the syllabus book does (usually 2–3 decimals; g = 9.81 m/s² unless the paper says otherwise). Check units and dimensions in code (pint or sympy.physics.units).
+4. **Run every program and trace.** Compile and run every program, query and algorithm in the answers with the paper's input (C: `gcc -std=c11 -Wall`; C++: `g++ -std=c++17 -Wall`; Java: `javac` + `java`; SQL: SQLite; Python 3). Put only output the run actually printed. Generate dry-run tables, sorting passes, traversal orders, stack/queue states, K-map groups and timing tables by code, then copy them.
+5. **MCQs by elimination.** Answer each MCQ before reading its options, then match. Give each wrong option a one-line reason. If two options look right, choose the one the syllabus book states and note it in the key. Compute numeric MCQs.
+6. **Definitions bank.** For every term the scripts define, fix one standard definition in the syllabus book's style (with its source). Every script keeps that meaning; only the wording varies.
+7. **Claim ledger.** List every factual claim that is not a calculation: names, years, standards (IS/IEEE/ISO), constants, typical values, lists of advantages, limitations and applications. Mark each `verified (URL)` or `standard textbook fact`. Remove or soften anything else; Topper and Good scripts contain no unverified claim.
+8. **Syllabus depth.** Use the method, name, notation and table layout of the syllabus book (and the popular Maharashtra guides). Don't use a method beyond the syllabus that the examiner may not recognise.
+9. **Error hunt (each script, after the examiner pass).** Read the script once only to find errors: wrong number, sign, unit, label or step; text that contradicts its figure; a value that differs from `values.json`; an MCQ letter that differs from the key; a definition that differs from the bank. List the findings, fix all of them, and re-run the checks.
 
 ---
 
@@ -293,7 +303,7 @@ Each style has a **measurable fingerprint** that Phase 6 checks in code:
 
 ---
 
-## PHASE 6 — Self-check (run in code; all must pass before export)
+## PHASE 6 — Self-check (run in code; all 30 must pass before export)
 
 | # | Check | Pass condition |
 |---|---|---|
@@ -320,8 +330,13 @@ Each style has a **measurable fingerprint** that Phase 6 checks in code:
 | 21 | Style fingerprint | Per script: prose share, label-colon share, point marker, average sentence length and table count inside its style's ranges (Phase 5.3 table) |
 | 22 | Local touch | At most one local touch per script (count place names, local industries and local landmarks; ordinary student names do not count) |
 | 23 | Examples | At least half of all examples in each script come from student life (Phase 5.2 list) |
-
 | 24 | Examiner pass | Every answer re-marked in Phase 6.2; Topper within 0.5 marks of expected, Good/Average inside their bands; all differences fixed |
+| 25 | Transcription | Double read (2.6.1): 0 unresolved differences; every ambiguous reading listed |
+| 26 | Two routes | Every numerical/derivation solved two ways (2.6.2); 0 disagreements |
+| 27 | Number trace | Every number in a calculation, result, table or figure of each script is in `values.json` or printed on the paper; untraced numbers = 0 |
+| 28 | Code run | Every program/query compiled and run (2.6.4); script output identical to the printed output; every trace table generated by code |
+| 29 | Claim ledger | 0 unverified claims in Topper/Good scripts (2.6.7) |
+| 30 | Error hunt | Findings listed per script (2.6.9); 0 open |
 
 **Evidence rule:** every row of the self-check table must show the **measured value** next to PASS/FAIL (e.g. "Q.6 B) 389 words → FAIL, band 400–480"; "banned list: 'foster' ×1 → FAIL"). A check may be marked PASS only if its measured value is inside the limit. Run the checks with code on the final text, fix every FAIL, re-run, and only then render. Never report PASS from memory or intention.
 
@@ -345,7 +360,7 @@ The writer's own mark-justification table tends to agree with itself, so re-mark
 
 ## PHASE 7 — Render the PDFs
 
-### 7.0 Output ladder (use the highest level this tool supports; say which at the top of the stage)
+### 7.0 Output ladder (use the highest level this tool supports; say which in the first progress line)
 | Level | When | Deliver |
 |---|---|---|
 | **1. PDF** | Code execution with ReportLab (or similar) and PyMuPDF/pypdf available, or installable with one `pip install` | Everything in 7.1–7.5 |
@@ -379,7 +394,7 @@ Render every 2-up sheet to PNG at 150 dpi and inspect each: missing symbols, cli
 
 ---
 
-## REPLY CONTENTS (spread across the stages in OPERATING MODE; items 1–6 in Stage 1, 7–9 per script stage, 8 summary + 10 in the Close stage)
+## REPLY CONTENTS (the final reply; long items stay in the `work/` files and are linked or attached)
 1. Paper summary and choice rules
 2. Assumptions made
 3. Research summary:
@@ -394,9 +409,10 @@ Render every 2-up sheet to PNG at 150 dpi and inspect each: missing symbols, cli
 5. Technical accuracy audit
 6. Persona cards (style code, profile) and questions attempted per script
 7. Mark-justification table for every answer of every script, with word count vs its length band
-8. Self-check table (24 checks) with measured values, plus the examiner-pass table (Phase 6.2)
+8. Self-check table (30 checks) with measured values, plus the examiner-pass table (Phase 6.2)
 9. Files per the Phase 7.0 level used: `ScriptN_source.pdf` and `ScriptN_2up.pdf` (Level 1, with source-page and sheet counts and previews of the first two 2-up sheets), `ScriptN.html` (Level 2), or the formatted script in the reply (Level 3)
 10. Not verified / limitations
+11. Last line: `AUTORUN-COMPLETE: <file names>`
 
 ---
 

@@ -1,19 +1,32 @@
-# DBATU model-answer handbook (v11)
+# DBATU model-answer handbook (v12)
 
 A prompt for making **labelled practice model-answer scripts** ("Model Answer – Practice Copy" on every page) for DBATU engineering exam papers. Use it with a cloud AI tool that can browse the web.
 
 ## How to use
 1. Open a chat in a cloud AI tool with web browsing (and code execution, if available).
-2. Attach the question paper, then paste **[`prompt/core-v11.md`](prompt/core-v11.md)**. Edit only its SETTINGS block.
+2. Attach the question paper, then paste **[`prompt/core-v12.md`](prompt/core-v12.md)**. Edit only its SETTINGS block.
 3. The tool fetches the one subject entry it needs from `subjects/`, plus the official syllabus and authorised textbook sources from the links in Part R.
-4. It replies in stages. Type `continue` after each stage.
+4. It runs to the final PDFs without stopping and shows short progress lines. If the tool still cuts a reply (its own output or time limit), type `continue`; it resumes from its saved state.
+
+## Hands-off run (no chat)
+`tools/autorun.py` sends the paper and the prompt to Claude with web search, web fetch and code execution, continues automatically whenever the model stops early, and downloads the finished files:
+
+```bash
+pip install "anthropic>=2.14"
+export ANTHROPIC_API_KEY=...   # or: ant auth login
+python3 tools/autorun.py paper.pdf --scripts 3 --profiles "Topper, Good, Average"
+```
+
+Files land in `runs/<paper>-<time>/` with `run-log.md`. `--dry-run` checks the inputs without calling the API; `--max-rounds` caps cost.
 
 ## Files
 | Path | What |
 |---|---|
-| `prompt/core-v11.md` | The prompt to paste (Parts A, B, C, E, R; about 27k tokens) |
+| `prompt/core-v12.md` | The prompt to paste (Parts A, B, C, E, R; about 28k tokens) |
+| `prompt/core-v11.md` | Previous version (stops after each stage), kept for reference |
 | `subjects/<ID>.md` | One Part D subject entry per file (units, books, must-draw figures, checklists, common mistakes); see [`subjects/INDEX.md`](subjects/INDEX.md) |
-| `full/handbook-v11-full.md` | Everything in one file, for tools that accept very long input |
+| `full/handbook-v12-full.md` | Everything in one file, for tools that accept very long input |
+| `tools/autorun.py` | Hands-off runner: paper in, PDFs out |
 | `tools/check_links.py` | Re-checks every link; run it each semester |
 
 ## Sources and rules
