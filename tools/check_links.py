@@ -7,9 +7,10 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 urls = set()
 for f in list(root.glob("prompt/*.md")) + list(root.glob("subjects/*.md")):
-    for u in re.findall(r"https://[^\s)|`\"'<>]+", f.read_text(encoding="utf-8")):
-        if "<" not in u:
-            urls.add(u.rstrip(".,"))
+    for u in re.findall(r"https://[^\s)|`\"']+", f.read_text(encoding="utf-8")):
+        if "<" in u or "intitle:" in u:  # templates like .../subjects/<ID>.md, search patterns
+            continue
+        urls.add(u.rstrip(".,"))
 bad = 0
 for u in sorted(urls):
     try:
