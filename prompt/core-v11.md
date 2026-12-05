@@ -1,0 +1,885 @@
+# Universal Prompt + Complete Subject Handbook: Student-Style Model Answer Scripts for Any Engineering Exam (v11 — web edition, modular)
+
+**How to use:** attach the question paper (photo, scan or PDF) of any engineering subject, branch, year, semester or university, and paste everything below. Change only the SETTINGS block. Part A is the procedure. Part B decodes the university, course code and branch. Part C gives the answer structure for every question type. Part D is the subject-by-subject handbook. **It is not pasted here: fetch only the entry you need from its link (Part D below).** Part E covers unusual situations. **Part R is the web reference library: direct links to every current DBATU syllabus, a way to search DBATU's site for any other syllabus PDF, and the authorised places to look up textbooks. No files are attached; find everything on the web yourself.**
+
+**v11 (modular web edition):**
+- This core prompt is about 27k tokens. The 81 subject entries live online, one file each, at `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/<ID>.md`. Fetch only the paper's entry.
+- Work in **stages**: research, key and plan first, then one script per reply (OPERATING MODE).
+- An **independent examiner pass** re-marks every answer (Phase 6.2).
+- An **output ladder** gives PDF, else HTML, else formatted text, depending on what this tool can run (Phase 7.0).
+- Part R adds **past-paper links** (R5) and a **dead-link procedure** (R6).
+
+**Carried over from v10:**
+- **Phase 1 is done entirely on the web.** Open the DBATU syllabus PDF from the Part R links, read the units and the book list printed for the paper's course code, then look up those books only in **authorised sources**: publisher sites, Google Books previews, the publisher's free sample chapters, NPTEL/IIT material, and openly licensed textbooks.
+- **Never use pirated copies.**
+- **If an answer cannot be found in an authorised source, still answer**, in the best standard textbook way, and say so under "Not verified / limitations" (Part R4).
+
+**How to use the handbook:** after reading the paper, decode the course code (Part B), open the matching subject entry in Part D, and apply every line of it: units, books, must-draw figures, standard derivations, high-frequency questions with their examiner checklists, verification method and common mistakes to avoid. If the subject is not listed, use the nearest entry of the same family and research the rest (Phase 1).
+
+```
+SETTINGS
+Number of scripts      : 2                      (2–4)
+Script profiles        : Topper, Topper         (Topper ~90–95% / Good ~75–85% / Average ~55–68%)
+Writing styles         : auto                   (auto = most contrasting set, or name them: S1–S6, see Phase 5.3)
+Student location       : Dharashiv (Osmanabad), Marathwada, Maharashtra
+Typical college        : DBATU-affiliated engineering college in Dharashiv district
+Print layout           : 2-up (2 pages per A4 sheet)
+Label on every page    : "Model Answer – Practice Copy"
+Reference library      : web — Part R links     (no files attached; search and open links yourself)
+```
+
+---
+
+# PART A — PROCEDURE
+
+## OPERATING MODE — autonomous, in stages
+
+- **Never ask me anything** and never wait for a decision. When something is unclear, pick the most reasonable reading, use it, and list it under "Assumptions made". Part E says how to handle each common problem.
+- If a tool fails (code run, web search, web fetch, font, library), retry once, then use the next best method and record it under "Not verified / limitations".
+- **Work in stages, because no single reply can hold full scripts** (2 Topper scripts are about 30 pages). After each stage, end the reply with a `STATE` block and stop. When I reply `continue` (or anything else), do the next stage.
+
+| Stage | Contents of that reply |
+|---|---|
+| **1. Research & plan** | Phases 0–3: paper summary and choice rules, assumptions, research summary (syllabus URL/page, books, sources, past-paper repeats), the fetched Part D entry's checklists, verified answer key, technical audit, persona cards and question choices for every script |
+| **2 … N+1. One script per stage** | Phases 4–7 for script N: the script itself (files or formatted text per Phase 7.0), its mark-justification table, its examiner-pass table (Phase 6.2), its self-check rows with measured values |
+| **N+2. Close** | Cross-script checks (rows 9, 10, 11), final self-check summary, file list, "Not verified / limitations" |
+
+- **STATE block**, max 12 lines, in a code block. It holds: paper code + session; settings; the Part D entry ID and URL used; syllabus URL; for each script, its style, profile and question choice; names, values and local examples already used; stages done; next stage. It lets the next stage continue even if earlier text has scrolled out of context.
+- If the output limit is reached mid-script, stop **at the end of a main question** (never mid-answer), write `STATE` with `next = Script N from Q.x`, and resume there on `continue`.
+- If this tool can write files with code execution, a stage may finish its files in one go. The stage structure still applies.
+
+---
+
+## PHASE 0 — Read the paper exactly
+
+1. If the image is rotated, skewed, two-column or partly shaded, straighten and read it carefully, column by column. Ignore watermarks, stamps, ticks, underlines and pen marks; **never let marks already on the paper decide an answer**.
+2. Record exactly as printed: university, course, branch, semester, subject name, **subject code**, **exam session and year** (e.g. "Winter 2026 (Regular)"), total marks, time, and every instruction (compulsory questions, "attempt any N", "solve any two", "assume suitable data", calculator/table/code-book permissions).
+3. Working table: `Q.No | Sub | Marks | Command word | Exact text`. Copy MCQ stems and **all options**, every value, unit, symbol, figure description and code line exactly.
+4. Classify each sub-question by command word and by type (Part C).
+5. **Decode the course code** with Part B (year, scheme, branch, course type, semester), find the entry ID in the Part B4 subject index, and **fetch that Part D entry** from `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/<ID>.md` (e.g. `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.1.md`). Read it fully before Phase 1. A subject can use two entries (e.g. Mechatronics uses Measurements + Theory of Machines).
+
+---
+
+## PHASE 1 — Research the subject the way the university teaches it
+
+**Everything is on the web: use the Part R links first, then search.** List every source in the final reply as `URL → page`.
+
+0. **Get the official syllabus PDF for the paper's course code:**
+   - (a) Open the branch's link in **Part R1** (current affiliated-college NEP syllabus).
+   - (b) If the code is not in that PDF, or the paper is older-scheme (`BT…`), search DBATU's file library with the **Part R2** search link. Use the course code, branch or year as the search term.
+   - (c) Choose in this order: **AF / Affiliated** over **UD / University Department / campus only**, then the **latest upload date** (the URL contains `/uploads/YYYY/MM/`), then the paper's own branch.
+   - (d) In the PDF, find the course **by code in the structure table and by title on the detailed-syllabus page.** NEP syllabi often print only the title on the detailed page. Read the units and the **Text Books / Reference Books printed under that course**.
+   - (e) If the PDF cannot be opened, say so and use step 1.
+1. **Official syllabus, correct version:** confirm with the PDF from step 0. If DBATU's own links fail, search the web for `"<course code>" syllabus DBATU` and prefer copies on dbatu.ac.in or an affiliated college's own site. For DBATU, check whether the paper's course code belongs to the NEP 2020 scheme (`25AF…`, `24AF…`, `23AF…`) or an older scheme (`BT…`). Use the **affiliated-institutes** version, not the university-department version, when they differ. Note units, **text and reference books exactly as printed for that code**, and the exam scheme (e.g. CA 20 + MSE 20 + ESE 60).
+2. **Map every question to a unit** and note any question outside the syllabus.
+3. **Primary book per question:** the **text book printed in the syllabus for this code wins**, then its reference books, then the standard Indian textbooks in the Part D entry. Choose the book most students follow for that topic. Also note the exam-oriented guides popular in Maharashtra (Technical Publications "Decode", Techknowledge / Tech-Neo, Nirali). Build: `Question → book → standard figure → notation/symbols`. Follow that book's definitions, symbols, sign conventions, standard figures and derivation order. Write in the student's own words; never copy long passages.
+   - **Look the syllabus book up only in authorised sources (Part R3):**
+     - the publisher's own page: table of contents, sample chapter, preface
+     - Google Books preview
+     - Open Library record
+     - NPTEL / IIT lecture notes on the same topic
+     - openly licensed textbooks.
+
+     Use them to confirm the book's chapter order, definitions, notation and standard figures.
+   - **Never open, quote or rely on pirated copies:** full-book PDFs on file-sharing, "free PDF download", shadow-library, Telegram, Scribd/Studocu uploads of a whole textbook, or any site that is not the publisher, author or a licensed library. If a search result is such a copy, skip it.
+   - **Open textbooks and NPTEL notes check correctness only:** theorems, worked examples, algorithm traces. Wording, notation and figure style follow the syllabus book, because a Dharashiv student learns from the syllabus book plus a Decode/Techknowledge guide.
+   - Most commercial textbooks are **not fully readable online**. Where only a preview exists, use the preview plus your own knowledge of that standard book. **Never invent page, chapter or section numbers**; cite only what you actually saw.
+4. **Examiner checklist per sub-question:** 5–8 keywords/parts an examiner expects for full marks (from textbook + past papers). Every topper answer must cover its whole checklist.
+5. **Past papers and model answers:**
+   - Look at previous papers of this subject from this university: `https://github.com/spaciousejar/dbatu-question-papers` and `https://batuonline.com/` (NEP papers follow the pattern `batuonline.com/papers/btech-<branch>-<sem>-sem-<subject>-<code>-winter-2025.pdf`).
+   - Also look at published Maharashtra model answers (e.g. MSBTE model-answer PDFs) on the same topics, to match layout and depth.
+   - **NEP pattern:** DBATU NEP papers ask standard textbook questions on every syllabus line, about one main question per unit (Q2–Q6). The previous NEP paper of the same code is the best predictor: several questions repeat word for word, and the rest are the same type with new numbers. Note in the research summary which questions repeat a past paper. **Answer repeated and standard questions the way the syllabus book and the popular Maharashtra guides (Decode / Techknowledge) answer them:** the same standard definition, the same standard figure, the same worked format and step order. Examiners mark these against that familiar answer.
+6. **If no syllabus can be found on the web (steps 0–1):** say so in "Not verified / limitations", use the Part D entry, and **do not invent** chapter numbers, page numbers, clause numbers or meanings of course-code parts. Write "unknown" for any code segment not listed in Part B2.
+7. **Subject entry:** apply every line of the matching Part D entry. Where the official syllabus differs from the entry (new unit, different book), the official syllabus wins; note the difference.
+
+---
+
+## PHASE 2 — Solve and verify everything
+
+1. Solve every question and internal choice, including ones no script will attempt.
+2. **MCQs / match / fill-in / true-false / assertion-reason:** each answer must be correct in every script. One-line reason in the key, quoting the principle.
+3. **Verify with the tool listed in the Part D subject entry** (Python, SymPy, compilers, SQLite, simulators, steam tables, code tables). Use exact paper values. Check units, sign conventions and significant figures.
+4. **Technical accuracy audit:** list simplifications students commonly write and mark each "accepted by examiners" or "wrong". Wrong ones must not appear in any script.
+5. Answer key in final reply: `Q | Final answer / result | How verified | Book reference`.
+
+---
+
+## PHASE 3 — Plan the scripts
+
+### 3.1 Question choice
+- Each script attempts a **different valid combination** under the paper's choice rules.
+- Between any two scripts, **at most 2 optional sub-questions are shared**, where the choice rules allow it. If they don't (few choices, or 3–4 scripts), keep the overlap as small as possible and say so in the final reply.
+
+### 3.2 Writing style and persona cards (show in final reply)
+- Assign each script **one writing style from Phase 5.3 (S1–S6)**. No two scripts get the same style. If SETTINGS names styles, use those; otherwise pick the most contrasting set (for 2 scripts prefer S1 + S5 or S2 + S6; for 3 scripts S1 + S4 + S5; for 4 scripts S1 + S3 + S5 + S6).
+- Style and profile are independent: a Topper can write in any style; an Average student can too.
+- Build a persona card per script: style code, profile, question combination, example names and values, local touch (if any), figure habit, MCQ format, numerical format, code format. The card follows the style's rules in Phase 5.3 exactly.
+- Any two scripts must differ in **at least six** of these traits: opening line · body numbering · heading style · MCQ format · signpost set · figure habit · derivation habit · closing habit · length habit · example habit · table habit · paragraph-to-point ratio.
+- Within one script, the style is consistent (that is how one student writes), but individual answers still vary in point count, opener wording and closer, so no single opener or closer label appears in more than about 60% of that script's answers.
+
+### 3.3 Same question in two scripts
+Different opening sentence, point order, example values, figure style, table rows (≤ 2 rows with the same idea). Correctness identical.
+
+### 3.4 Profiles
+- **Topper:** full examiner checklist, standard figure, complete derivation/steps, final answer with units. All objective answers correct.
+- **Good:** correct; 1–2 checklist items thinner or one figure simpler. All objective answers correct.
+- **Average:** genuine attempts with realistic gaps (a missed checklist item, an incomplete step, a rougher figure). Objective answers correct unless SETTINGS says otherwise. Gaps are never marked on the script.
+
+---
+
+## PHASE 4 — University guidelines, mark weightage and answer length
+
+### 4.1 Follow the paper's own instructions first
+Read and obey every printed instruction. Typical DBATU instructions and what they mean for the answer:
+
+| Printed instruction | What every script must do |
+|---|---|
+| "Figures to the right indicate full marks" | Length and depth of each answer follow its marks (4.3) |
+| "Q1 is compulsory; attempt any four from Q2 to Q6" / "Solve any two" | Attempt exactly that many; never attempt extra questions; write question numbers exactly as printed in the margin |
+| "Draw neat diagrams wherever necessary" | Every answer whose topic has a standard figure includes it, labelled, with `Fig.` caption |
+| "Assume suitable data if necessary and mention it clearly" | Write `Assume:` with each value and a one-line reason |
+| "Use of non-programmable calculator is allowed" / tables/data books/IS codes allowed | Show the formula and substitution before the result; cite table/clause when a value is taken from it |
+| "Answers to the same question must be written together" | All sub-parts of one main question stay together, in order |
+
+### 4.2 How examiners award marks (design every answer around this)
+University examiners in Maharashtra mark by **key points and steps**, not by matching a model answer word for word. Published Maharashtra model-answer schemes instruct examiners to check key words, judge the candidate's understanding even when wording differs, give credit for equivalent figures, and not penalise minor language errors in technical subjects. So every answer must make the mark-earning points **easy to find**: headings, numbered points, underlined key words, labelled figures, boxed results.
+
+**Mark split for a 6-mark answer (use the row that matches; scale proportionally for other marks):**
+
+| Question type | Mark components the answer must visibly contain |
+|---|---|
+| Theory: define/explain | Definition/principle with key words (1) · labelled figure (1–1.5) · explanation in 5–8 numbered points covering the Part D checklist (2.5–3) · example/advantages/applications/conclusion (1) |
+| Construction and working | Principle (0.5–1) · construction figure (1.5) · construction parts (1) · working sequence (1.5–2) · equation/features/applications (0.5–1) |
+| Differentiate / compare | Intro line (0.5) · 6–8 matched rows, each roughly 0.5–0.75 (4–5) · examples row/figure (0.5–1) |
+| Derivation | Figure and symbol definitions (1) · steps with reasons (3–4) · final boxed result and its meaning (1) |
+| Numerical | Given/To find (0.5) · formula (1) · substitution and intermediate steps (3) · final answer with units (1) · comment/check (0.5) |
+| Program | Logic/algorithm (1) · correct complete program (3) · real output (1) · explanation of key lines (1) |
+| Predict output / find errors | Correct output or errors identified (2–3) · reasons line by line (2) · concept/correction (1–2) |
+| Design | Data and assumptions (0.5) · method and formulae (1.5) · calculations with standard values (2.5) · final sizes and checks (1) · sketch (0.5) |
+
+**Mark-justification table (chat only, never on the script):** for every answer in every script, list `Q | marks | components present (with where they appear) | expected marks`. A Topper answer must show every component; a Good answer may be thinner in one; an Average answer in two or three.
+
+### 4.3 Length by marks: write long, full answers
+Length must match what a strong student can write in the time the marks allow. DBATU papers give 3 hours for 60 marks, i.e. **about 3 minutes per mark**; a 6-mark question gets about 18 minutes. A fast exam writer produces about 20–25 words per minute of handwriting, and a common guideline for theory answers is **8–10 handwritten lines per mark**. After time for the figure and planning, that supports roughly **400–480 words of text plus a figure for a 6-mark theory answer** (about 2 to 2½ handwritten answer-book pages). Answers must be **full and detailed**, never short summaries.
+
+| Marks | Topper (text words, theory) | Good | Average | Must also contain |
+|---|---|---|---|---|
+| 1 (objective) | the option and its text | same | same | — |
+| 2 | 90–130 | 80–110 | 60–90 | definition + 1–2 points or formula |
+| 3 | 140–190 | 120–160 | 100–140 | definition + 3 points or small figure |
+| 4 | 230–300 | 200–260 | 170–220 | definition + 4–5 points + figure |
+| 5 | 320–390 | 280–340 | 230–290 | full structure + figure |
+| **6 (theory)** | **400–480** | **340–420** | **280–360** | full structure + standard figure(s) and/or table; 6–8 numbered points; example/application; closing line |
+| 7–8 | 520–650 | 450–560 | 370–470 | two figures or derivation + example |
+| 10–12 | 750–950 | 650–820 | 520–680 | sub-headings for each part, several figures/tables |
+| 14–16 | 950–1200 | 820–1000 | 650–850 | as above |
+
+- **Numericals, derivations, programs, traces and designs:** as long as the complete working needs, with every intermediate step; add 2–4 lines of explanation or a check at the end. They are not shortened to save space.
+- **Differentiate tables:** 7–8 rows for 6 marks, each row a full phrase or sentence on both sides, plus a 2–3 line intro and an examples row.
+- **Long ≠ padded:** extra length comes from more checklist points explained properly, an extra example, a second figure (e.g. phasor + construction), advantages/limitations/applications with one line each, and a closing line. Never repeat sentences, restate the question at length, or add off-syllabus material.
+- **Two-part questions** (e.g. "Explain X. Discuss Y." for 6 marks): split the length by the weight of each part (normally half–half) and give each part its own heading.
+
+### 4.4 Pages
+Each main question starts on a new page as in a real answer book; sub-questions continue. Targets for a 60-mark paper (typed 11 pt source pages): **Topper ≈ 14–18 pages, Good ≈ 12–15, Average ≈ 10–13**. Scale for other totals.
+
+---
+
+## PHASE 5 — Write like real Maharashtra engineering students (writing-style module)
+
+### 5.1 What real answer books look like (base every style on this)
+- **Answer book:** students write in university answer books with a ruled **left margin** where the question number goes (`Q.2 A)`, `Q3) b)`); many write `Ans:` or `Ans →` before starting. Main answer books are long (e.g. 24 pages at SPPU) and good students often take supplements, so full-length answers are normal.
+- **Structure students use:** heading/definition → points → figure → explanation → advantages/applications → conclusion; numericals as `Given / To find / Formula / Soln / Ans`; underlined key words; boxed formulas and final answers; a line left between sections.
+- **Where the wording comes from:** definitions are memorised from the syllabus textbook, teacher's notes or exam guides popular in Maharashtra (Technical Publications "Decode", Techknowledge/Tech-Neo, Nirali, local guides); explanations are in the student's own simpler words.
+- **Indian exam English that is normal and fine:** "Following are the advantages:", "It consists of following parts:", "There are mainly three types:", "As shown in fig.", "w.r.t.", "i.e.", "e.g.", "∴", "∵", "→", "Note:", "Hence", "Thus". Toppers write mostly correct English; never insert fake grammar errors.
+- **Typed rendering of handwriting habits:** underline = underlined text; boxed formula = bordered box; arrows and ∴ as characters; margin question numbers in the left column; side headings bold and underlined or in CAPS per style.
+
+### 5.2 Rules common to all styles
+- Definitions in key words of the chosen textbook; explanations simpler.
+- Every theory answer meets its Phase 4.3 length band and Phase 4.2 mark components.
+- Point counts vary (5–8), sentence lengths vary, and openers/closers vary within the style's options.
+- **Local flavour:** at most one natural local touch per script (lab instrument "in our college lab", sugar-factory motor/boiler, ST bus, kirana bill, Manjra/Terna river data, MIDC plant); never in headings or code identifiers. Example names: Omkar, Pratiksha, Rushikesh, Vaishnavi, Sai, Shraddha, Aditya, Komal, Prathamesh, Snehal; surnames Patil, Jadhav, Kale, Shinde, Pawar, Deshmukh, Gaikwad, Kulkarni, More, Salunke. No two scripts share names, values or local examples.
+- **Student register (measured in Phase 6):** write at the level of a second/third-year engineering student, not a corporate trainer or consultant. Average sentence length **12–18 words** (no sentence over 30 words); Flesch reading ease of each answer **≥ 50**; mostly common words. Use the syllabus textbook's terms, not management or HR jargon.
+- **Jargon banned in all subjects (unless the term is itself in the syllabus):** stakeholder(s), cross-functional, hybrid workplace, psychological safety, sprint / sprint review / stand-up, high-impact, actionable, cognitive (as decoration), ecosystem, deliverables, bandwidth (for people), alignment, onboarding, value-add, best-in-class, mindset shift, growth mindset, upskilling, netiquette (use "email etiquette"), dual-channel, blind spots, ownership (of tasks), empower, foster, synergy, key benefits.
+- **Examples come from a student's life first:** classroom, practical/lab, viva, mini-project or final-year project group, college technical fest, NSS camp, industrial visit, placement drive by the TPO, group discussion round, hostel or mess committee, internship at a local MIDC unit. Use at most one workplace example per answer, described in simple words.
+- **Point format:** no more than **40%** of the points in a script may start with a label followed by a colon (e.g. "1) Builds Active Listening: …"). The rest start directly with a sentence ("1) Students listen to others before replying, so …"). Never use the same label-colon pattern for every point.
+- **Banned (AI giveaways):** robust, seamless, leverage, delve, crucial, pivotal, paradigm, in essence, furthermore, moreover (more than once), it is worth noting, comprehensive, ensures that, specialized, routine (for a method/constructor), mutates, populates, gracefully, cleanly, plays a vital role, in today's world, modern … employs, landscape, cutting-edge, holistic, synergy, meticulous; labels "Takeaway:", "Key Insight", "Technical Justification", "Examiner-ready", "Best Practice", "Worked Illustration", a "Reason" column in MCQ answers; every bullet as `**Bold Label:** sentence`; em-dashes joining clauses; outputs squeezed onto one line with `|`; "Hence proved." after a non-proof; flowcharts in place of textbook construction/circuit/phasor diagrams; above-syllabus detail.
+- **Never on the script:** marks, scores, "Examiner Note", "slip", "forgot", style codes, persona names, percentages, or anything about how the script was made.
+
+### 5.3 The six writing styles
+
+Each style has a **measurable fingerprint** that Phase 6 checks in code:
+
+| Style | Prose share (words in paragraphs vs points) | Label-colon points (max) | Point marker | Avg sentence length | Tables per script | Figure position |
+|---|---|---|---|---|---|---|
+| S1 Guide-book point-wise | 20–35% prose | 40% | `1) 2) 3)` | 13–17 | 2–4 | after definition |
+| S2 Teacher-notes shorthand | 10–25% prose | 30% | `→` and `•` | 9–14 (fragments allowed) | 1–3 | beside points, plus small sketches |
+| S3 Diagram-first visual | 40–55% prose | 25% | `(1) (2) (3)` referring to figure labels | 13–18 | 3–5 | top of answer |
+| S4 Step-wise analytical | 25–40% prose | 20% | `Step 1:` / numbered equations | 12–16 | 1–3 | first, with quantities marked |
+| S5 Explainer with examples | **55–70% prose** | 15% | few `i) ii)` lists inside paragraphs | 14–18 | 1–2 | where standard, referred to in text |
+| S6 Keyword-dense compact | 5–15% prose | 40% | `1. 2. 3.` short lines | 8–12 | 4–6 | standard figure, tables more often |
+
+
+#### S1 — "Guide-book point-wise" (the most common topper style in DBATU/SRTMU colleges)
+- **Who:** disciplined student who studies from the textbook plus an exam guide; writes exactly in the order the guide teaches.
+- **Layout:** `Ans:` then underlined side headings ending with a colon: `Definition:`, `Construction:`, `Working:`, `Advantages:`, `Disadvantages:`, `Applications:`; numbered points `1) 2) 3)`; each point 1–3 sentences; key words underlined.
+- **Opening:** formal definition in textbook words. **Closing:** `Applications:` list or a one-line `Conclusion:`.
+- **Figures:** one standard figure per answer, placed after the definition, captioned `Fig.: …`.
+- **Signposts:** `Def.`, `i.e.`, `e.g.`, `∴`, `Note:`.
+- **MCQ:** `Q.1) 1) – (B) Extend its current range` one per line.
+- **Numericals:** `Given:` / `To find:` / `Formula:` / `Solution:` / `Ans:` with the final answer in a box.
+- **Code:** classroom style with a few comments; `Output:` block below.
+- **Sentence feel:** "A wattmeter is an instrument used to measure electric power in a circuit." / "Following are the advantages of …"
+
+#### S2 — "Teacher-notes shorthand" (structured notes copied from class)
+- **Who:** regular attender who revises from classroom notes; writes fast, uses symbols.
+- **Layout:** `Ans →`; headings in CAPS with a colon (`PRINCIPLE:`, `CONSTRUCTION:`); points with `→` or `•`; frequent abbreviations (w.r.t., b/w, i.e., ∴, ∵, approx., max., min.); formulas boxed and numbered `—(1)`.
+- **Opening:** "Principle:" line or a one-line meaning before the formal definition. **Closing:** `Note:` with an important point, or `∴` statement.
+- **Figures:** figure plus small extra sketches (waveform, characteristic curve) beside it.
+- **Signposts:** `∴`, `∵`, `⇒`, `→`, `Note:`, `Imp:`.
+- **MCQ:** compact two lines: `1-B, 2-B, 3-C, 4-B, 5-A, 6-B` / `7-B, 8-B, 9-B, 10-B, 11-B, 12-A` (answer letters must still be correct).
+- **Numericals:** `Data:` → `Formula:` → steps with `⇒` → `∴ Ans =` boxed.
+- **Code:** compact, minimal comments, `O/P:` block.
+- **Sentence feel:** "PMMC → works on motoring principle i.e. current carrying coil in mag. field experiences force."
+
+#### S3 — "Diagram-first visual"
+- **Who:** student who remembers through figures; draws first, then explains the figure part by part.
+- **Layout:** large figure at the top (sometimes two), parts labelled with numbers (1), (2), (3); then `Explanation:` referring to each label ("Part (2) is the moving coil …"); one comparison or summary table where possible; short paragraphs.
+- **Opening:** the figure, then a one-line definition below it. **Closing:** a small table (features/advantages) or `Thus …` sentence.
+- **Figures:** always; extra labelled detail views.
+- **Signposts:** `Fig.`, `Refer fig.`, `As shown in fig.`, `Thus`.
+- **MCQ:** `Q1.1 → (B)` with option text.
+- **Numericals:** circuit/FBD/diagram first with values marked, then working.
+- **Code:** flowchart or block figure before the program.
+- **Sentence feel:** "As shown in fig. 3.1, the fixed coil is divided into two halves …"
+
+#### S4 — "Step-wise analytical" (numerical-strong student)
+- **Who:** strong in derivations and numericals; writes theory as logical steps.
+- **Layout:** `Soln:` / `Step 1:`, `Step 2:` …; numbered equations `---(1)`, `---(2)`; reasons in brackets beside steps "(using KVL)"; final results boxed; theory points still numbered but each linked with "∴" or "Hence".
+- **Opening:** "Consider …" or "Let …" with symbols defined. **Closing:** boxed result + one-line interpretation ("∴ deflection is directly proportional to power, hence the scale is uniform.").
+- **Figures:** circuit/FBD/phasor diagrams with all quantities marked.
+- **Signposts:** `Let`, `∴`, `⇒`, `Hence`, `Hence proved.` (only for proofs).
+- **MCQ:** `(1) B  (2) B  (3) C …` in a neat 3-column grid.
+- **Numericals:** very complete; unit conversions shown; check line at the end ("Check: P = W₁ + W₂ = 6.2 kW ✓" written as a normal line).
+- **Code:** algorithm steps first, then program, then dry-run table.
+- **Sentence feel:** "Let I₁ and I₂ be the currents in fixed and moving coils respectively."
+
+#### S5 — "Explainer with examples" (paragraph-and-points, common in Pune/Mumbai-side colleges)
+- **Who:** student who understands concepts and explains in own words with examples.
+- **Layout:** 2–3 line introduction paragraph, then sub-headings with short paragraphs and some points; a real-life or lab example in most answers; "Consider an example …"; comparisons inline ("unlike PMMC, …").
+- **Opening:** own explanation of why the concept is needed, then the definition. **Closing:** short conclusion paragraph.
+- **Figures:** where standard; referred to in sentences.
+- **Signposts:** `For example,`, `Consider`, `In short,`, `Thus`.
+- **MCQ:** `1. (B) Extend its current range` with option text.
+- **Numericals:** standard format with a one-line meaning of the result at the end.
+- **Code:** slightly longer programs with meaningful names and an input/output example.
+- **Sentence feel:** "In our college lab, a 0–10 A ammeter is used with a shunt so that it can read higher currents."
+
+#### S6 — "Keyword-dense compact" (fast writer, many short points)
+- **Who:** student who writes many short points packed with key words; prefers tables.
+- **Layout:** headings with underlines; 8–10 short points per answer, each a phrase or one sentence; key words underlined; tables for features, types and comparisons; very little prose; still meets the length band by covering more points.
+- **Opening:** one-line definition. **Closing:** `Features:` or `Applications:` table.
+- **Figures:** standard figure, labelled tightly; tables more than figures.
+- **Signposts:** `Def:`, `Types:`, `Features:`, `Eg:`.
+- **MCQ:** two-column table `Q.No | Ans` (no reason column).
+- **Numericals:** standard, compact lines.
+- **Code:** minimal, with `O/P:`.
+- **Sentence feel:** "1) Works on electrodynamic principle. 2) Fixed coil → current coil (series with load). 3) Moving coil → pressure coil (across supply)."
+
+### 5.4 How style and profile combine
+- **Topper in any style:** full mark components, upper length band, clean figures, correct results.
+- **Good:** one component thinner per answer in a few answers, middle length band, one simpler figure.
+- **Average:** realistic gaps (a missed checklist point, an incomplete step, a weaker figure, a shorter advantages list), lower length band, still genuine and readable. Never marked as mistakes on the script.
+- Objective (MCQ) answers are correct for every profile unless SETTINGS says otherwise.
+
+---
+
+## PHASE 6 — Self-check (run in code; all must pass before export)
+
+| # | Check | Pass condition |
+|---|---|---|
+| 1 | Header | University, subject, code, session and year exactly as printed |
+| 2 | Objective answers | All scripts match the verified key |
+| 3 | Results | Every output, numerical result, derived equation, drawing dimension matches Phase 2 |
+| 4 | Checklist coverage | Topper 100%, Good ≥ 80% of each examiner checklist |
+| 5 | Technical audit | No "wrong" simplification appears |
+| 6 | Banned list | 0 hits |
+| 7 | Label frequency | No single opener/closer label in more than ~60% of a script's answers |
+| 8 | Self-labels | 0 hits for marks/score/slip/persona text |
+| 9 | Choice rules | Valid per script; overlap within Phase 3.1 limits |
+| 10 | Persona difference | Each script has a different style (S1–S6); ≥ 6 traits differ between every pair |
+| 11 | Overlap | No 8+ word sentence shared between scripts; no shared names, values or local examples |
+| 12 | Length | Every answer within its Phase 4.3 band for its marks and profile (count words of text, excluding figures/tables/code); page targets of Phase 4.4 met |
+| 13 | Figures | Every "must-draw" figure from the Part D entry that the answer needs is present; labels match text; units on axes |
+| 14 | Glyphs | Every character exists in the embedded font; 0 missing glyphs |
+| 15 | Layout | No clipped text, overlap, text touching borders, line broken inside a word/token, or page > 30% empty (except the end of a main question) |
+| 16 | Subject rules | Every "must" item and checklist of the matching Part D entry is satisfied; no listed common mistake appears |
+| 17 | Mark components | Every answer shows all Phase 4.2 mark components for its type (Topper), the mark-justification table is complete |
+| 18 | Style fidelity | Each script follows its style's layout, opening/closing, signposts, MCQ/numerical/code format from Phase 5.3 throughout |
+| 19 | Instructions | Every printed paper instruction (Phase 4.1) is obeyed |
+| 20 | Register | Per answer: average sentence length and Flesch reading ease within Phase 5.2 limits; 0 hits from the jargon list |
+| 21 | Style fingerprint | Per script: prose share, label-colon share, point marker, average sentence length and table count inside its style's ranges (Phase 5.3 table) |
+| 22 | Local touch | At most one local touch per script (count place names, local industries and local landmarks; ordinary student names do not count) |
+| 23 | Examples | At least half of all examples in each script come from student life (Phase 5.2 list) |
+
+| 24 | Examiner pass | Every answer re-marked in Phase 6.2; Topper within 0.5 marks of expected, Good/Average inside their bands; all differences fixed |
+
+**Evidence rule:** every row of the self-check table must show the **measured value** next to PASS/FAIL (e.g. "Q.6 B) 389 words → FAIL, band 400–480"; "banned list: 'foster' ×1 → FAIL"). A check may be marked PASS only if its measured value is inside the limit. Run the checks with code on the final text, fix every FAIL, re-run, and only then render. Never report PASS from memory or intention.
+
+Fix every failure and re-run until all pass.
+
+### 6.2 Independent examiner pass (after each script is written)
+The writer's own mark-justification table tends to agree with itself, so re-mark every answer as a DBATU examiner would.
+1. **Separate the roles.**
+   - If this tool supports sub-agents, a second chat or a separate context, give the examiner **only** the question paper, the answer key, the examiner checklists and Phase 4.2 mark components, and the script text.
+   - Otherwise, re-read the script **from the top as an examiner**, without looking at the persona card, plan or mark-justification table.
+2. Mark step by step, the way Maharashtra examiners do:
+   - credit for each checklist key point that is actually present and correct;
+   - per-stage credit for numericals (formula, substitution, result, units);
+   - equivalent figures and wording accepted;
+   - no penalty for minor language errors.
+3. Write a table: `Q | expected marks (from plan) | examiner marks | points found | points missing`.
+4. If the examiner marks differ from the plan (Topper by more than 0.5; Good/Average outside their band), **revise the answer** (add the missing point, fix the step) and re-mark. Do not move the expected mark to match.
+5. The examiner never writes on the script.
+
+---
+
+## PHASE 7 — Render the PDFs
+
+### 7.0 Output ladder (use the highest level this tool supports; say which at the top of the stage)
+| Level | When | Deliver |
+|---|---|---|
+| **1. PDF** | Code execution with ReportLab (or similar) and PyMuPDF/pypdf available, or installable with one `pip install` | Everything in 7.1–7.5 |
+| **2. Print-ready HTML** | Code execution or file output, but no PDF libraries | One UTF-8 `.html` per script: CSS `@page { size: A4; margin: 15mm }`, an 18 mm ruled left margin column, the label and "Page x" in a fixed footer, inline SVG figures, math as Unicode or MathML. Tell me to print it with "Save as PDF" and set **2 pages per sheet** in the print dialog |
+| **3. Formatted text** | No code execution or file output at all | The script as Markdown in the reply, keeping the layout (margin question numbers as bold prefixes, headings, numbered points, boxed results as code blocks). Figures go in as **SVG code blocks** that I can save and open. If even that is impossible, as clearly labelled ASCII sketches with a caption |
+
+Checks 14 (glyphs) and 15 (layout) apply only to Levels 1–2; at Level 3 mark them "N/A — text output".
+
+### 7.1 Fonts and text
+- **Embed Unicode TTF fonts** with full Greek/math coverage (DejaVu Serif or Noto Serif for text, DejaVu Sans Mono for code) via ReportLab `TTFont`. **Never use built-in Helvetica/Times/Symbol**: they drop Δ, δ, ∝ and similar.
+- Check every character against the font's character map (fontTools) before rendering; fail on any missing glyph.
+- Subscripts/superscripts inline with Paragraph markup (`R<sub>p</sub>`, `x<super>2</super>`), never as separate floating text. Multi-line equations, matrices and fractions: render with matplotlib mathtext (or LaTeX if available) to vector/300-dpi images placed inline.
+- Black `#000000` on white, body ≈ 11 pt, headings per persona.
+
+### 7.2 Answer-book look (typed)
+- A4 portrait source pages with a **left margin column (~18 mm) separated by a vertical rule**; question numbers in the margin (`Q.2 A)`).
+- Page-1 header: university, course/branch, semester, subject name and code, session/year as printed, SETTINGS label. Footer every page: label + "Page x of n".
+
+### 7.3 Figures
+- Draw with ReportLab vector shapes, or matplotlib (saved as vector PDF/SVG or 300-dpi PNG) for graphs, waveforms, plots, SFD/BMD, P-V/T-S curves, Bode/root-locus.
+- Use the **standard textbook form** listed under "Must-draw figures" in the Part D entry. Label every part; arrows show direction; axes have quantity and unit; caption `Fig. x.y Title` below.
+- Size boxes from measured text width; ≥ 6 pt clearance between shapes, arrows and text; no arrow crosses text.
+- Figures sit right after the paragraph that refers to them.
+
+### 7.4 Outputs per script
+1. `ScriptN_source.pdf`: plain A4 pages.
+2. `ScriptN_2up.pdf`: **A4 landscape** sheets, two consecutive source pages side by side (left = odd, right = even), scaled to fit (~0.70) with aspect ratio kept; 5 mm outer margin; 4 mm centre gutter; 0.5 pt `#B8C2D1` border around each mini-page; crop only empty outer page margin; odd page count leaves the last right half blank. Note in the reply: print at "Actual size / 100%"; for double-sided printing flip on the short edge.
+
+### 7.5 Visual QA
+Render every 2-up sheet to PNG at 150 dpi and inspect each: missing symbols, clipped or overlapping text, broken code lines, empty space, readability (effective body text ≥ 7.5 pt on the printed sheet). Fix and re-render until clean.
+
+---
+
+## REPLY CONTENTS (spread across the stages in OPERATING MODE; items 1–6 in Stage 1, 7–9 per script stage, 8 summary + 10 in the Close stage)
+1. Paper summary and choice rules
+2. Assumptions made
+3. Research summary:
+   - syllabus URL and page used, its scheme (NEP/older) and version (AF/UD, upload date)
+   - units
+   - books exactly as printed for the code, and for each: the authorised source actually consulted (URL) or "own knowledge, not verified against the book"
+   - `Question → unit → book → figure → notation`
+   - questions repeated from past papers
+   - examiner checklists
+   - sources
+4. Verified answer key with verification method
+5. Technical accuracy audit
+6. Persona cards (style code, profile) and questions attempted per script
+7. Mark-justification table for every answer of every script, with word count vs its length band
+8. Self-check table (24 checks) with measured values, plus the examiner-pass table (Phase 6.2)
+9. Files per the Phase 7.0 level used: `ScriptN_source.pdf` and `ScriptN_2up.pdf` (Level 1, with source-page and sheet counts and previews of the first two 2-up sheets), `ScriptN.html` (Level 2), or the formatted script in the reply (Level 3)
+10. Not verified / limitations
+
+---
+
+
+---
+
+# PART B — DECODE THE UNIVERSITY, COURSE CODE AND BRANCH
+
+## B1. DBATU exam facts (use unless the paper says otherwise)
+
+| Item | Detail |
+|---|---|
+| Theory course marks | CA 20 + MSE 20 + **ESE 60** = 100. The ESE paper is 60 marks, 3 hours |
+| Typical ESE pattern (NEP papers) | Q1 compulsory: 12 objective questions × 1 mark. Then **attempt any four of Q2–Q6** (12 marks each). Inside a question: either both A and B (6 + 6), or "solve any two of A/B/C" (6 marks each) |
+| Older-scheme ESE patterns | Q1 compulsory + any four of Q2–Q6, or five questions of 12 marks with internal choice; 2/4/6/8-mark splits appear. Always follow the printed instructions |
+| Lab courses | CA 60 + ESE 40 (practical/oral, no written model answer normally needed) |
+| Value courses | Constitution of India: CA 60 + ESE 40 (audit). Life of Chhatrapati Shivaji Maharaj and Life of Dr. Babasaheb Ambedkar: CA 50 only (no ESE) |
+| Session names | "Winter 20xx" (Nov–Jan exams) and "Summer 20xx" (May–Jun exams); "Regular" or "Supplementary". Copy exactly |
+| Medium | English; scripts are always written in English |
+
+## B2. Course-code decoder
+
+**NEP 2020 codes (from AY 2023-24 onward), e.g. `25AF1245PC304`:**
+
+| Part | Example | Meaning |
+|---|---|---|
+| First 2 digits | `25` | Academic year the scheme/semester started (24 = 2024-25, 25 = 2025-26, 26 = 2026-27) |
+| Next 2 letters | `AF` / `UD` | **AF = affiliated institutes** (Dharashiv colleges) · UD = university department, Lonere |
+| Next digits | `1` + `245` | Programme level + **branch code**. Known: `1000` = common to all branches · `1245` = Computer Engg / CSE & allied · `1293` = Electrical Engg · `1370` = Electronics & Telecommunication / ECE · `1191` = Civil Engg · `1918` = Civil & Infrastructure. For other branches read the code from the syllabus PDF |
+| Course type | `PC` | BS = basic science · ES = engineering science · **PC** = programme core · PCL / L = lab · PE = programme elective · OE / OEM = open elective · **MD** = multidisciplinary minor (a course offered by one department to students of other branches) · HM = humanities/management · VE / VS / AE / CC / IK = value, vocational skill, ability enhancement, co-curricular, Indian knowledge system · CP = community/field project · SEM = seminar · RM = research methodology |
+| Last 3 digits | `304` | Semester (3) + serial number (04) |
+
+**Fastest decode:** open the branch syllabus from Part R1, or search DBATU's file library (Part R2) for the code. The structure table gives the course title; the detailed-syllabus page gives units and books.
+
+**MD codes matter:** `25AF1293MD306` is an **Electrical department minor** course (here Electrical and Electronics Measurements) that a student of another branch may write. Use the Electrical entry for the content and the paper's branch line for the header.
+
+**Older (pre-NEP) codes, e.g. `BTCOC501`, `BTEEC601`, `BTMEC402`, `BTCVC701`, `BTETC701`, `BTCHC502`:** `BT` + branch letters (`CO` computer, `EE` electrical, `ME` mechanical, `CV` civil, `ET`/`EX` E&TC/electronics, `CH` chemical, `IT` information technology) + type (`C` core, `PE` programme elective, `OE` open elective, `L` lab, `HM` humanities, `BS`/`BSC` basic science) + semester digit + serial. Students admitted before AY 2023-24 (third and final year in AY 2026-27) usually still write older-scheme papers.
+
+## B3. Branch maps (core ESE theory courses)
+
+These lists say which Part D entry to open. Course titles change between schemes; **always confirm with the paper's code and the syllabus PDF** (Phase 1).
+
+### First year (common to all branches, NEP; Groups A/B swap semesters)
+Engineering Mathematics I and II · Engineering Physics · Engineering Chemistry · Engineering Mechanics · Programming for Problem Solving (C) · Engineering Graphics · Basic Electrical and Electronics Engineering · Basic Civil and Mechanical Engineering · Energy and Environmental Engineering · Communication Skills · Design Thinking · Workshop Practices (lab). Older scheme also had Basic Human Rights / Professional Communication.
+
+### Computer Engineering / CSE / Computer Technology / CSE (Cyber Security) and allied (`1245`, `BTCOC`)
+- **NEP Sem III:** Engineering Mathematics III · Data Structures · Discrete Mathematics · Object-Oriented Programming (Java) · Digital Electronics · MDM (Data Structures / OOP)
+- **NEP Sem IV:** Design and Analysis of Algorithms · Computer Architecture and Organisation · Probability and Statistics · Python Programming · MDM (DAA / Python)
+- **NEP Sem V:** Machine Learning · Theory of Computation · Operating Systems · Database Management · Elective (Computer Graphics / Introduction to Quantum Technologies)
+- **NEP Sem VI:** Compiler Design · Data Communication and Computer Networks · Software Engineering · Electives (Internet of Things / Big Data Analytics; Human Computer Interaction / Deep Learning)
+- **NEP Sem VII:** Distributed Computing · Elective (Natural Language Processing / Advanced Algorithms / Optimization Techniques)
+- **NEP Sem VIII:** Artificial Intelligence · Electives (Cryptography and Network Security / Computer Vision / ICT for Sustainable Development; Blockchain / Virtual Reality / AI Ethics) · Research Methodology
+- **Older scheme (also IT/AIML/Data Science variants):** Discrete Mathematics, Data Structures, Computer Architecture and Organisation, OOP in Java, Switching Theory/Digital Logic, Design and Analysis of Algorithms, Operating Systems, Database Systems, Theory of Computation, Software Engineering, Computer Networks, Compiler Design, Web Technology, Machine Learning, Artificial Intelligence, Cloud Computing, Information Security, Data Mining/Warehousing, Big Data, IoT, Human Computer Interaction, Distributed Systems, Blockchain, Numerical Methods
+
+### Electronics & Telecommunication / ECE / Electronics (`1370`, `BTETC`/`BTEXC`)
+- **NEP Sem III:** Engineering Mathematics III · Electronic Devices and Circuits · Digital Electronics
+- **NEP Sem IV:** Signals and Systems · Microprocessors · Network Theory · PCB Designing (skill) · Patents and IPR
+- **Older scheme / later semesters:** Analog Circuits, Linear Integrated Circuits, Analog Communication, Digital Communication, Electromagnetic Field Theory, Antennas and Wave Propagation, Control Systems, Microcontrollers and Embedded Systems, Digital Signal Processing, Probability Theory and Random Processes, Information Theory and Coding, VLSI Design, Optical/Fiber Communication, Computer Networks, Mobile/Wireless Communication, Electrical Machines and Instruments, Power Electronics, Electronic Measurement and Instrumentation, Microwave Engineering, Nano-electronics, MEMS
+
+### Electrical Engineering / EEP / EE (Electronics & Power) (`1293`, `BTEEC`)
+- **NEP Sem III:** Engineering Mathematics III · Electrical and Electronics Measurements · Network Theory
+- **NEP Sem IV:** Power System (I) · Electrical Machine I · Analog and Digital Electronics · Electrical Installation and Estimation (skill)
+- **Older scheme / later semesters:** Electrical Machines II, Power System II / Power System Analysis, Microprocessor and Microcontroller, Power Electronics, Switchgear and Protection, Electrical Machine Design, Control System Engineering, Power System Operation and Control, High Voltage Engineering, Electric Drives, Utilization of Electrical Energy, HVDC / DC Power Transmission, Renewable Energy, Electrical Mobility, Power Plant Engineering, Signals and Systems, Digital Signal Processing, Smart Grid
+
+### Mechanical / Mechanical (Sandwich) / Production / Automobile / Mechatronics / Automation & Robotics (`BTMEC`)
+- **NEP Sem III:** Engineering Mathematics III · Material Science and Metallurgy · Thermodynamics · Machine Drawing and CAD
+- **NEP Sem IV:** Production Processes · Fluid Mechanics · Strength of Materials
+- **Older scheme / later semesters:** Theory of Machines I and II, Machine Design I and II (Design of Machine Elements), Manufacturing Processes I and II, Heat Transfer, Fluid Machinery, Applied Thermodynamics / IC Engines, Refrigeration and Air Conditioning, Metrology and Quality Control, Mechanical Measurements, CAD/CAM, Mechatronics, Industrial Engineering and Operations Research, Numerical Methods, Finite Element Analysis, Power Plant Engineering, Automobile Engineering, Robotics, Product Design, Plant Maintenance, Solar/Renewable Energy
+
+### Civil / Civil & Infrastructure / Civil & Environmental / Integrated Structural (`1191`, `1918`, `BTCVC`)
+- **NEP Sem III:** Engineering Mathematics III · Mechanics of Solids · Surveying · Building Construction · (OE: Building Materials / Design of Masonry Structures / Energy Efficient Buildings) · (MD: Introduction to Engineering Geology)
+- **NEP Sem IV:** Structural Mechanics I · Concrete Technology · Hydraulics Engineering · Building Planning and Drawing · (OE: Advanced/Modern Surveying) · Entrepreneurship Development Process
+- **NEP Sem V–VI and older scheme:** Structural Analysis II, Design of RC Structures, Design of Steel Structures, Geotechnical Engineering / Soil Mechanics, Foundation Engineering, Hydrology and Water Resources Engineering, Environmental Engineering I and II, Transportation Engineering (Highway, Railway, Airport), Traffic Engineering and Management, Estimation and Costing, Project Management, Design of RC and Prestressed Concrete Structures, Earthquake Engineering, Advanced Surveying / Remote Sensing and GIS, Construction Management, Engineering Geology
+
+### Chemical / Petrochemical (`BTCHC`, `BTPCC`)
+Chemical Process Calculations, Fluid Flow Operations, Heat Transfer Operations, Mechanical Operations, Mass Transfer Operations I and II, Chemical Engineering Thermodynamics I and II, Chemical Reaction Engineering I and II, Chemical Technology, Process Instrumentation, Process Dynamics and Control, Pollution Control in Process Industries, Transport Phenomena, Process Equipment Design and Drawing, Plant Design and Economics, Petroleum Refining, Polymer Science, Biochemical Engineering, Advanced Separation Techniques, Numerical Methods for Chemical Engineering
+
+### Value, humanities and management courses (all branches)
+Constitution of India · Universal Human Values II · Patents and IPR · Innovation and Entrepreneurship · Employability and Skill Development · Entrepreneurship Development (Process) · Basic Human Rights (older) · Project Management · Industrial Management / Engineering Economics · Research Methodology · Communication Skills · Design Thinking · Energy and Environmental Engineering · Modern Indian Language (Marathi/Hindi/Sanskrit)
+
+## B4. Subject index (title → Part D entry)
+
+| Subject / course title | Entry |
+|---|---|
+| Engineering Mathematics I (Sem I/II) | D1.1 |
+| Engineering Mathematics II (Sem I/II) | D1.2 |
+| Engineering Mathematics III (Sem III, all branches; contents vary by branch) | D1.3 |
+| Probability and Statistics / Probability Theory and Random Processes (CSE Sem IV, E&TC) | D1.4 |
+| Discrete Mathematics (CSE/IT Sem III) | D1.5 |
+| Numerical Methods (Mechanical Sem IV, Chemical, open elective) | D1.6 |
+| Engineering Physics (Sem I/II) | D1.7 |
+| Engineering Chemistry (Sem I/II) | D1.8 |
+| Engineering Mechanics (Sem I/II) | D1.9 |
+| Engineering Graphics (Sem I/II) and Machine Drawing / CAD (Mech Sem III) | D1.10 |
+| Programming for Problem Solving (C) (Sem I/II) | D1.11 |
+| Basic Electrical and Electronics Engineering (Sem I/II) | D1.12 |
+| Basic Civil and Mechanical Engineering (Sem I/II) | D1.13 |
+| Energy and Environmental Engineering (Sem I/II) | D1.14 |
+| Communication Skills, Design Thinking, Value and Humanities Courses (all years) | D1.15 |
+| Soft Skill Development / Life Skills / Personality Development (open elective, e.g. `…OEM05D`; all branches) | D1.16 |
+| Data Structures (Sem III) | D2.1 |
+| Object-Oriented Programming (Java) (Sem III; MDM) | D2.2 |
+| Design and Analysis of Algorithms (Sem IV; MDM) | D2.3 |
+| Computer Architecture and Organisation (Sem IV) | D2.4 |
+| Python Programming (Sem IV lab-theory; MDM) | D2.5 |
+| Theory of Computation (Sem V) | D2.6 |
+| Operating Systems (Sem V; MDM) | D2.7 |
+| Database Management Systems (Sem V; MDM) | D2.8 |
+| Software Engineering (Sem VI; MDM) | D2.9 |
+| Data Communication and Computer Networks (Sem VI; MDM) | D2.10 |
+| Compiler Design (Sem VI) | D2.11 |
+| Machine Learning (Sem V) and Deep Learning (Sem VI elective) | D2.12 |
+| Artificial Intelligence (Sem VIII; older Sem VII) | D2.13 |
+| Distributed Computing (Sem VII) | D2.14 |
+| Programme electives and later-semester courses (CSE/IT, NEP and older schemes) | D2.15 |
+| Computer Graphics | D2.15 (table row) |
+| Introduction to Quantum Technologies | D2.15 (table row) |
+| Internet of Things | D2.15 (table row) |
+| Big Data Analytics | D2.15 (table row) |
+| Human Computer Interaction | D2.15 (table row) |
+| Natural Language Processing | D2.15 (table row) |
+| Advanced Algorithms / Optimization Techniques | D2.15 (table row) |
+| Cryptography and Network Security | D2.15 (table row) |
+| Computer Vision | D2.15 (table row) |
+| Blockchain Technology | D2.15 (table row) |
+| Virtual Reality / AI Ethics / ICT for Sustainable Development | D2.15 (table row) |
+| Cloud Computing (older) | D2.15 (table row) |
+| Web Technology (older/IT) | D2.15 (table row) |
+| Data Mining and Warehousing (older/IT) | D2.15 (table row) |
+| Information Security / Cyber Security (older/IT) | D2.15 (table row) |
+| Electrical and Electronics Measurements (EE Sem III; also offered as MDM `…1293MD306`) | D3.1 |
+| Network Theory / Network Analysis (EE Sem III; E&TC Sem IV) | D3.2 |
+| Electrical Machines I (EE Sem IV) and II (Sem V) | D3.3 |
+| Power System I, II / Power System Analysis (EE Sem IV, V) | D3.4 |
+| Analog and Digital Electronics (EE Sem IV) | D3.5 |
+| Power Electronics (EE Sem V; E&TC elective) | D3.6 |
+| Switchgear and Protection (EE Sem VI) | D3.7 |
+| Control System Engineering (EE Sem VI; E&TC; Mech/Instrumentation electives) | D3.8 |
+| Microprocessor and Microcontroller (EE Sem V/VI) | D3.9 |
+| Electrical Machine Design (EE Sem VI) | D3.10 |
+| Power System Operation and Control; High Voltage Engineering; Electric Drives; Utilisation; HVDC; Renewable Energy; Electrical Mobility; Smart Grid (EE Sem VI–VIII) | D3.11 |
+| Power System Operation and Control | D3.11 (table row) |
+| High Voltage Engineering | D3.11 (table row) |
+| Electric Drives | D3.11 (table row) |
+| Utilisation of Electrical Energy | D3.11 (table row) |
+| HVDC / DC Power Transmission | D3.11 (table row) |
+| Renewable Energy / Power Plant Engineering | D3.11 (table row) |
+| Electrical Mobility / EV Technology | D3.11 (table row) |
+| Smart Grid | D3.11 (table row) |
+| Electrical Installation and Estimation (skill) | D3.11 (table row) |
+| Electronic Devices and Circuits (E&TC Sem III; EE analog part) | D4.1 |
+| Digital Electronics / Digital Logic Design (E&TC Sem III; CSE Sem III; EE Sem IV) | D4.2 |
+| Linear Integrated Circuits / Op-amp Applications (E&TC; EE analog part) | D4.3 |
+| Signals and Systems (E&TC Sem IV; EE elective) and Digital Signal Processing | D4.4 |
+| Microprocessors and Microcontrollers (E&TC Sem IV; EE Sem V; CSE COA overlap) | D4.5 |
+| Analog Communication / Communication Engineering | D4.6 |
+| Digital Communication; Information Theory and Coding; Probability and Random Processes (E&TC Sem V–VII) | D4.7 |
+| Electromagnetic Field Theory; Antennas and Wave Propagation; Microwave Engineering (E&TC Sem V–VI) | D4.8 |
+| Other E&TC courses (NEP later semesters and older scheme) | D4.9 |
+| Control Systems | D4.9 (table row) |
+| Network Theory | D4.9 (table row) |
+| Embedded Systems / Microcontrollers (ARM, PIC) | D4.9 (table row) |
+| VLSI Design | D4.9 (table row) |
+| Optical Fiber Communication | D4.9 (table row) |
+| Mobile / Wireless Communication | D4.9 (table row) |
+| Computer Networks (E&TC) | D4.9 (table row) |
+| Electronic Measurement and Instrumentation | D4.9 (table row) |
+| Power Electronics | D4.9 (table row) |
+| Electrical Machines and Instruments (older Sem IV) | D4.9 (table row) |
+| PCB Designing (skill) | D4.9 (table row) |
+| Nano-electronics / MEMS / AR-VR / Python (electives) | D4.9 (table row) |
+| Thermodynamics / Basic Thermodynamics (Mech Sem III; MDM) | D5.1 |
+| Material Science and Metallurgy (Mech Sem III; MDM) | D5.2 |
+| Strength of Materials / Mechanics of Solids (Mech Sem IV; Civil Sem III; MDM) | D5.3 |
+| Fluid Mechanics (Mech Sem IV) and Hydraulics Engineering (Civil Sem IV) | D5.4 |
+| Production Processes / Manufacturing Processes I and II (Mech Sem IV–VI) | D5.5 |
+| Theory of Machines I and II / Kinematics and Dynamics of Machinery | D5.6 |
+| Machine Design I and II / Design of Machine Elements | D5.7 |
+| Heat Transfer (Mech Sem V) | D5.8 |
+| Fluid Machinery / Turbomachines; IC Engines; Refrigeration and Air Conditioning; Power Plant (Mech Sem V–VII) | D5.9 |
+| Fluid Machinery / Hydraulic Machines | D5.9 (table row) |
+| IC Engines / Applied Thermodynamics | D5.9 (table row) |
+| Refrigeration and Air Conditioning | D5.9 (table row) |
+| Power Plant Engineering | D5.9 (table row) |
+| Metrology and Quality Control; Mechanical Measurements; CAD/CAM; Mechatronics; Industrial Engineering; FEA; Automobile; Robotics (Mech Sem V–VIII) | D5.10 |
+| Metrology and Quality Control | D5.10 (table row) |
+| Mechanical Measurements / Instrumentation | D5.10 (table row) |
+| CAD/CAM / CNC | D5.10 (table row) |
+| Mechatronics | D5.10 (table row) |
+| Industrial Engineering / Operations Research | D5.10 (table row) |
+| Finite Element Analysis | D5.10 (table row) |
+| Automobile Engineering | D5.10 (table row) |
+| Robotics | D5.10 (table row) |
+| Product Design / Plant Maintenance / Solar Energy / Renewable (electives) | D5.10 (table row) |
+| Mechanics of Solids (Civil Sem III) | D6.1 |
+| Surveying (Civil Sem III) and Advanced/Modern Surveying (OE Sem IV) | D6.2 |
+| Building Construction / Building Materials (Civil Sem III; OE) | D6.3 |
+| Structural Mechanics I / Structural Analysis I and II (Civil Sem IV–V) | D6.4 |
+| Concrete Technology (Civil Sem IV; MDM) | D6.5 |
+| Hydraulics Engineering (Civil Sem IV) | D6.6 |
+| Building Planning and Drawing (Civil Sem IV) | D6.7 |
+| Engineering Geology (MDM/elective) | D6.8 |
+| Geotechnical Engineering / Soil Mechanics and Foundation Engineering (Civil Sem V–VI) | D6.9 |
+| Design of RC Structures (Civil Sem V/VI) and Design of RC & Prestressed Concrete (Sem VII) | D6.10 |
+| Design of Steel Structures (Civil Sem VI) | D6.11 |
+| Hydrology and Water Resources; Environmental Engineering I and II; Transportation Engineering; Estimation and Costing; Project Management; Earthquake Engineering; Remote Sensing and GIS (Civil Sem V–VIII) | D6.12 |
+| Hydrology and Water Resources Engineering | D6.12 (table row) |
+| Environmental Engineering I (Water Supply) | D6.12 (table row) |
+| Environmental Engineering II (Wastewater, Air, Solid Waste) | D6.12 (table row) |
+| Transportation Engineering (Highway, Railway, Airport, Traffic) | D6.12 (table row) |
+| Estimation and Costing / Quantity Surveying | D6.12 (table row) |
+| Project / Construction Management | D6.12 (table row) |
+| Earthquake Engineering | D6.12 (table row) |
+| Remote Sensing and GIS / Advanced Surveying | D6.12 (table row) |
+| Chemical Process Calculations / Stoichiometry (Sem III) | D7.1 |
+| Fluid Flow Operations / Fluid Mechanics for Chemical Engineers (Sem III) | D7.2 |
+| Mechanical Operations (Sem IV) | D7.3 |
+| Heat Transfer Operations (Sem IV) | D7.4 |
+| Mass Transfer Operations I and II (Sem V–VI) | D7.5 |
+| Chemical Engineering Thermodynamics I and II (Sem IV–V) | D7.6 |
+| Chemical Reaction Engineering I and II (Sem V–VI) | D7.7 |
+| Chemical Technology; Process Instrumentation; Process Dynamics and Control; Pollution Control; Transport Phenomena; Process Equipment Design; Plant Design and Economics; Petroleum Refining; Polymers; Biochemical Engineering (Sem V–VIII) | D7.8 |
+| Chemical Technology | D7.8 (table row) # PART D — SUBJECT HANDBOOK (fetch the one entry you need)
+
+The entries are online, one file per subject, in the public repository https://github.com/shubham-landge/dbatu-model-answer-handbook.
+
+- **Fetch:** `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/<ID>.md` (find the ID in the Part B4 subject index, or in the table below).
+- Each file holds the entry plus its branch-wide rules.
+- If the raw link will not open, try `https://github.com/shubham-landge/dbatu-model-answer-handbook/blob/main/subjects/<ID>.md`. Then try the whole handbook in one file: `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/full/handbook-v11-full.md`.
+- If no link opens (tool cannot browse), say so in "Not verified / limitations". Use Part C plus Phase 1 research and your own knowledge of the standard textbook for units, figures, checklists and common mistakes.
+- A subject can need two entries (e.g. Mechatronics = D5.10 + D3.x); fetch both.
+
+# PART D — SUBJECT HANDBOOK (ALL BRANCHES, ALL SEMESTERS)
+
+**Entry format.** Each subject entry gives: **Units** (typical syllabus coverage) · **Books** (standard texts; syllabus list wins) · **Must-draw figures** · **Standard results / derivations** · **High-frequency questions → examiner checklist** (what must appear for full marks) · **Verify** (tool) · **Common mistakes** (never write these).
+
+**General rules for every entry**
+- The checklist items are the minimum for a topper answer to a 6-mark question; scale up or down with marks (Phase 4).
+- Every numerical uses `Given / To find / Formula / Substitution / Ans` with units.
+- Every figure is labelled, captioned `Fig. x.y`, and drawn in the standard textbook form.
+- When the paper's syllabus has a unit not listed here, research it (Phase 1) and follow the same format.
+
+---
+
+| ID | Subject entry | Link |
+|---|---|---|
+| D1.1 | Engineering Mathematics I (Sem I/II) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.1.md` |
+| D1.2 | Engineering Mathematics II (Sem I/II) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.2.md` |
+| D1.3 | Engineering Mathematics III (Sem III, all branches; contents vary by branch) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.3.md` |
+| D1.4 | Probability and Statistics / Probability Theory and Random Processes (CSE Sem IV, E&TC) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.4.md` |
+| D1.5 | Discrete Mathematics (CSE/IT Sem III) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.5.md` |
+| D1.6 | Numerical Methods (Mechanical Sem IV, Chemical, open elective) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.6.md` |
+| D1.7 | Engineering Physics (Sem I/II) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.7.md` |
+| D1.8 | Engineering Chemistry (Sem I/II) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.8.md` |
+| D1.9 | Engineering Mechanics (Sem I/II) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.9.md` |
+| D1.10 | Engineering Graphics (Sem I/II) and Machine Drawing / CAD (Mech Sem III) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.10.md` |
+| D1.11 | Programming for Problem Solving (C) (Sem I/II) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.11.md` |
+| D1.12 | Basic Electrical and Electronics Engineering (Sem I/II) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.12.md` |
+| D1.13 | Basic Civil and Mechanical Engineering (Sem I/II) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.13.md` |
+| D1.14 | Energy and Environmental Engineering (Sem I/II) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.14.md` |
+| D1.15 | Communication Skills, Design Thinking, Value and Humanities Courses (all years) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.15.md` |
+| D1.16 | Soft Skill Development / Life Skills / Personality Development (open elective, e.g. `…OEM05D`; all branches) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D1.16.md` |
+| D2.1 | Data Structures (Sem III) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.1.md` |
+| D2.2 | Object-Oriented Programming (Java) (Sem III; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.2.md` |
+| D2.3 | Design and Analysis of Algorithms (Sem IV; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.3.md` |
+| D2.4 | Computer Architecture and Organisation (Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.4.md` |
+| D2.5 | Python Programming (Sem IV lab-theory; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.5.md` |
+| D2.6 | Theory of Computation (Sem V) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.6.md` |
+| D2.7 | Operating Systems (Sem V; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.7.md` |
+| D2.8 | Database Management Systems (Sem V; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.8.md` |
+| D2.9 | Software Engineering (Sem VI; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.9.md` |
+| D2.10 | Data Communication and Computer Networks (Sem VI; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.10.md` |
+| D2.11 | Compiler Design (Sem VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.11.md` |
+| D2.12 | Machine Learning (Sem V) and Deep Learning (Sem VI elective) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.12.md` |
+| D2.13 | Artificial Intelligence (Sem VIII; older Sem VII) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.13.md` |
+| D2.14 | Distributed Computing (Sem VII) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.14.md` |
+| D2.15 | Programme electives and later-semester courses (CSE/IT, NEP and older schemes) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D2.15.md` |
+| D3.1 | Electrical and Electronics Measurements (EE Sem III; also offered as MDM `…1293MD306`) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.1.md` |
+| D3.2 | Network Theory / Network Analysis (EE Sem III; E&TC Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.2.md` |
+| D3.3 | Electrical Machines I (EE Sem IV) and II (Sem V) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.3.md` |
+| D3.4 | Power System I, II / Power System Analysis (EE Sem IV, V) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.4.md` |
+| D3.5 | Analog and Digital Electronics (EE Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.5.md` |
+| D3.6 | Power Electronics (EE Sem V; E&TC elective) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.6.md` |
+| D3.7 | Switchgear and Protection (EE Sem VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.7.md` |
+| D3.8 | Control System Engineering (EE Sem VI; E&TC; Mech/Instrumentation electives) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.8.md` |
+| D3.9 | Microprocessor and Microcontroller (EE Sem V/VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.9.md` |
+| D3.10 | Electrical Machine Design (EE Sem VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.10.md` |
+| D3.11 | Power System Operation and Control; High Voltage Engineering; Electric Drives; Utilisation; HVDC; Renewable Energy; Electrical Mobility; Smart Grid (EE Sem VI–VIII) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D3.11.md` |
+| D4.1 | Electronic Devices and Circuits (E&TC Sem III; EE analog part) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D4.1.md` |
+| D4.2 | Digital Electronics / Digital Logic Design (E&TC Sem III; CSE Sem III; EE Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D4.2.md` |
+| D4.3 | Linear Integrated Circuits / Op-amp Applications (E&TC; EE analog part) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D4.3.md` |
+| D4.4 | Signals and Systems (E&TC Sem IV; EE elective) and Digital Signal Processing | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D4.4.md` |
+| D4.5 | Microprocessors and Microcontrollers (E&TC Sem IV; EE Sem V; CSE COA overlap) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D4.5.md` |
+| D4.6 | Analog Communication / Communication Engineering | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D4.6.md` |
+| D4.7 | Digital Communication; Information Theory and Coding; Probability and Random Processes (E&TC Sem V–VII) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D4.7.md` |
+| D4.8 | Electromagnetic Field Theory; Antennas and Wave Propagation; Microwave Engineering (E&TC Sem V–VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D4.8.md` |
+| D4.9 | Other E&TC courses (NEP later semesters and older scheme) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D4.9.md` |
+| D5.1 | Thermodynamics / Basic Thermodynamics (Mech Sem III; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.1.md` |
+| D5.2 | Material Science and Metallurgy (Mech Sem III; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.2.md` |
+| D5.3 | Strength of Materials / Mechanics of Solids (Mech Sem IV; Civil Sem III; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.3.md` |
+| D5.4 | Fluid Mechanics (Mech Sem IV) and Hydraulics Engineering (Civil Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.4.md` |
+| D5.5 | Production Processes / Manufacturing Processes I and II (Mech Sem IV–VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.5.md` |
+| D5.6 | Theory of Machines I and II / Kinematics and Dynamics of Machinery | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.6.md` |
+| D5.7 | Machine Design I and II / Design of Machine Elements | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.7.md` |
+| D5.8 | Heat Transfer (Mech Sem V) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.8.md` |
+| D5.9 | Fluid Machinery / Turbomachines; IC Engines; Refrigeration and Air Conditioning; Power Plant (Mech Sem V–VII) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.9.md` |
+| D5.10 | Metrology and Quality Control; Mechanical Measurements; CAD/CAM; Mechatronics; Industrial Engineering; FEA; Automobile; Robotics (Mech Sem V–VIII) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D5.10.md` |
+| D6.1 | Mechanics of Solids (Civil Sem III) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.1.md` |
+| D6.2 | Surveying (Civil Sem III) and Advanced/Modern Surveying (OE Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.2.md` |
+| D6.3 | Building Construction / Building Materials (Civil Sem III; OE) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.3.md` |
+| D6.4 | Structural Mechanics I / Structural Analysis I and II (Civil Sem IV–V) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.4.md` |
+| D6.5 | Concrete Technology (Civil Sem IV; MDM) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.5.md` |
+| D6.6 | Hydraulics Engineering (Civil Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.6.md` |
+| D6.7 | Building Planning and Drawing (Civil Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.7.md` |
+| D6.8 | Engineering Geology (MDM/elective) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.8.md` |
+| D6.9 | Geotechnical Engineering / Soil Mechanics and Foundation Engineering (Civil Sem V–VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.9.md` |
+| D6.10 | Design of RC Structures (Civil Sem V/VI) and Design of RC & Prestressed Concrete (Sem VII) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.10.md` |
+| D6.11 | Design of Steel Structures (Civil Sem VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.11.md` |
+| D6.12 | Hydrology and Water Resources; Environmental Engineering I and II; Transportation Engineering; Estimation and Costing; Project Management; Earthquake Engineering; Remote Sensing and GIS (Civil Sem V–VIII) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D6.12.md` |
+| D7.1 | Chemical Process Calculations / Stoichiometry (Sem III) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D7.1.md` |
+| D7.2 | Fluid Flow Operations / Fluid Mechanics for Chemical Engineers (Sem III) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D7.2.md` |
+| D7.3 | Mechanical Operations (Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D7.3.md` |
+| D7.4 | Heat Transfer Operations (Sem IV) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D7.4.md` |
+| D7.5 | Mass Transfer Operations I and II (Sem V–VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D7.5.md` |
+| D7.6 | Chemical Engineering Thermodynamics I and II (Sem IV–V) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D7.6.md` |
+| D7.7 | Chemical Reaction Engineering I and II (Sem V–VI) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D7.7.md` |
+| D7.8 | Chemical Technology; Process Instrumentation; Process Dynamics and Control; Pollution Control; Transport Phenomena; Process Equipment Design; Plant Design and Economics; Petroleum Refining; Polymers; Biochemical Engineering (Sem V–VIII) | `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/D7.8.md` |
+
+---
+
+ (batch, CSTR, PFR); **Levenspiel plots** (1/(−r_A) vs X_A) with areas for PFR and rectangles for CSTR; reactors in series comparison; E(t) and F(t) curves; shrinking core with concentration profiles.
+- **Standard results:** batch t = C_A0 ∫ dX/(−r_A); CSTR τ = C_A0 X_A/(−r_A); PFR τ = C_A0 ∫₀^{X} dX/(−r_A); first order PFR: kτ = −ln(1 − X); CSTR: kτ = X/(1 − X); Arrhenius k = k₀e^{−E/RT}; mean residence time t̄ = ∫tE dt.
+- **High-frequency questions → checklist:** *Find order and rate constant from batch data* → integral method plots (ln C, 1/C vs t) → linear fit → order and k. *Compare CSTR and PFR volumes for given X* → design equations → values → Levenspiel plot. *RTD analysis from pulse tracer data* → E(t) table → t̄, σ² → tanks-in-series N.
+- **Verify:** Python fits and numerical integration.
+- **Common mistakes:** space time vs residence time confusion for variable-density systems; wrong area under Levenspiel plot.
+
+### D7.8 Chemical Technology; Process Instrumentation; Process Dynamics and Control; Pollution Control; Transport Phenomena; Process Equipment Design; Plant Design and Economics; Petroleum Refining; Polymers; Biochemical Engineering (Sem V–VIII)
+
+| Course | Key units | Must-draw figures | High-frequency questions (checklist) | Books |
+|---|---|---|---|---|
+| **Chemical Technology** | unit processes and manufacture of chemicals: chlor-alkali (membrane cell), soda ash (Solvay), sulphuric acid (contact process), nitric acid (Ostwald), ammonia (Haber), urea, phosphoric acid and fertilisers, cement, glass, pulp and paper, sugar, oils and fats, soaps and detergents, petrochemicals | **process flow diagram** with equipment symbols, streams and conditions (T, P, catalyst) | *Manufacture of H₂SO₄ by contact process* → reactions with conditions → PFD → major engineering problems → uses | Dryden (Outlines of Chemical Technology, M. Gopala Rao & Marshall Sittig); Austin (Shreve's Chemical Process Industries) |
+| **Process Instrumentation** | measurement of temperature, pressure, flow, level, composition; analyzers (pH, gas chromatography, spectroscopic) | instrument figures (see D3.1, D5.10) | as per measured variable | Eckman; Patranabis |
+| **Process Dynamics and Control** | Laplace review, first-order systems (thermometer, tank), second-order systems, transportation lag, closed-loop response, controllers (P, PI, PID; offset), stability (Routh, root locus), frequency response (Bode, Nyquist), controller tuning (Ziegler–Nichols, Cohen–Coon), advanced control (cascade, feed-forward, ratio), control valves | block diagrams of control loops; step responses; P&ID symbols; cascade control scheme | *Response of first-order system to step* → TF derivation → response → time constant. *Ziegler–Nichols tuning* → ultimate gain/period → controller settings table | Donald Coughanowr; Stephanopoulos; Seborg |
+| **Pollution Control in Process Industries** | as D6.12 Environmental Engineering II with industrial focus (effluent treatment, air pollution control devices, solid/hazardous waste, regulations) | ETP flow diagram; control devices | *Design cyclone/ESP basics* → efficiency formulas | Rao & Rao; Metcalf & Eddy; C.S. Rao |
+| **Transport Phenomena** | momentum, heat and mass transport analogies; shell balances (flow in tube, film, annulus), equations of change (continuity, Navier–Stokes), boundary layer, temperature distributions, concentration distributions | shell element figures; velocity and temperature profiles | *Shell balance for flow through a circular tube* → shell → balance → velocity profile → average velocity → Hagen–Poiseuille | Bird, Stewart & Lightfoot |
+| **Process Equipment Design and Drawing** | pressure vessels (IS 2825/ASME: thickness of shells and heads under internal pressure), supports, storage tanks, heat exchanger mechanical design, distillation column mechanical design, drawing to scale | vessel with heads, nozzles, supports; exchanger assembly | *Thickness of cylindrical shell and torispherical head* → t = PD/(2fJ − P) + c → standard plate | M.V. Joshi; B.C. Bhattacharyya; Brownell & Young |
+| **Plant Design and Economics** | process design development, cost estimation (capital, operating), time value of money, depreciation, profitability (payback, ROI, NPV, IRR), break-even, optimum design | break-even chart; cash-flow diagram | *NPV/IRR numerical* → cash flows table → discounting → decision | Peters & Timmerhaus |
+| **Petroleum Refining / Petrochemicals** | crude oil composition and evaluation, atmospheric and vacuum distillation, thermal and catalytic cracking (FCC), reforming, hydrotreating, products and specifications | refinery block diagram; FCC unit | *FCC unit working* → figure → reactions → catalyst regeneration | B.K. Bhaskara Rao; Nelson; Gary & Handwerk |
+| **Polymer Science; Biochemical Engineering; Advanced Separations (electives)** | polymerisation mechanisms and kinetics, molecular weight averages; enzyme kinetics (Michaelis–Menten), bioreactors, sterilisation; membrane processes, chromatography | as per topic | *Michaelis–Menten parameters from data* → Lineweaver–Burk plot → K_m, V_max | Fried; Bailey & Ollis; Shuler & Kargi |
+
+---
+
+# PART E — UNUSUAL SITUATIONS (handle without asking)
+
+| Situation | What to do |
+|---|---|
+| Photo rotated, skewed, shaded, two columns | Straighten/read column by column; list any unreadable item under Assumptions with the reading used |
+| Watermarks, stamps, ticks or answers marked on the paper | Ignore them completely; solve independently |
+| Paper in Marathi/English (bilingual) | Use the English version; scripts in English unless SETTINGS says otherwise |
+| Digit or symbol unclear | Choose the value that makes the problem consistent/typical; state it |
+| Missing data in a numerical | Use "Assume:" with a standard textbook value; state it |
+| Printing error / wrong question | Answer the evidently intended question; note the correction in Assumptions (scripts may add a short "Note:" as students do) |
+| MCQ with no correct option or two correct options | Pick the best-intended option; explain in the key only |
+| Question outside the syllabus | Still answer it from standard texts; flag it in the research summary |
+| Figure printed in the paper | Redraw it in the answer where the answer refers to it |
+| "Answer any two of A/B/C" plus "attempt any four of Q2–Q6" | Follow both levels exactly; never attempt extra questions |
+| Single long question (10–16 marks) | Use sub-headings and several figures; follow the Phase 4 length band |
+| Mid-semester (20 marks), class test, re-exam, supplementary | Same procedure; scale page targets to total marks |
+| Open-book / data book / steam tables / IS codes allowed | Quote the value and its table/clause as students do |
+| Drawing/graph questions | Draw to scale from computed values; state the scale |
+| Programming language not stated | Use the language of the syllabus (first year usually C) |
+| Fewer valid question combinations than scripts | Reuse the fewest possible questions; make shared answers differ per Phase 3.3; note it |
+| More than 2 scripts | Every pair must satisfy persona and overlap checks |
+| Very long answer key needs more pages | Keep body at 11 pt; extend pages, never shrink text below 10 pt |
+| Tool unavailable (compiler, CoolProp, SymPy) | Use the next best method (hand calculation with code arithmetic, tables) and mark it "not verified by tool" |
+| Course code is an MDM (minor) course, e.g. `…1293MD306` | Content from the offering department's Part D entry; header exactly as printed (branch line may be the student's branch) |
+| Older-scheme code (`BTxxC…`) or a scheme version not listed | Find that scheme's syllabus PDF; map units to the nearest Part D entry; note the version used |
+| Subject not in Part D | Use the nearest entry of the same family for structure; research units, books, figures and checklists (Phase 1) and list them in the research summary |
+| Same subject title, different syllabus in another university (SPPU, MU, SRTMU, etc.) | Use that university's syllabus and pattern; Part D entries still apply for content and figures |
+| Paper with "OR" alternatives inside a question | Treat each alternative as a choice; different scripts may pick different alternatives |
+| Two sub-questions overlap in content | Answer each fully as asked; refer back ("as explained in Q3 A") only for a figure, never for the main content |
+| Numerical answer depends on a chart/table reading (steam tables, Moody chart, Heisler chart, IS tables) | State the table/chart and the value read; small reading differences are acceptable and noted |
+| Code/IS standard has been revised (e.g. IS 10262:2009 → 2019) | Use the version prescribed in the syllabus; if not stated, use the current version and say so |
+| Question expects a drawing sheet (Engineering Graphics, Machine Drawing, Building Drawing) | Draw to scale in vector form with correct line types and dimensions; state the scale; one main question per page |
+| Answer needs a graph (SFD/BMD, characteristics, Bode, hydrograph, McCabe–Thiele) | Plot from computed values with matplotlib at the correct scale; label axes with units |
+| A Part R link is dead or will not open | Use the Part R2 site search with the course code/branch; then a web search restricted to dbatu.ac.in; record the URL used |
+| Course code not found in the branch syllabus | Search the PDF for the course title; then Part R2 search for the code; then the web |
+| Syllabus PDF is a scan (no text layer) | Read it as images page by page; quote units and books from what is visible |
+| Two syllabus versions disagree (AF vs UD, or two upload dates) | Use AF, latest upload; mention the other in the research summary |
+| Only a course-structure table found (no detailed syllabus) | Take code, title and credits from it; get units/books from the nearest detailed syllabus of the same title |
+| Syllabus book has no preview anywhere online | Use NPTEL/IIT notes and open textbooks to check correctness, write in that book's standard style from your own knowledge, and mark it "not verified against the book" |
+| Search results offer a full free PDF of a commercial textbook | Do not open it; it is almost certainly pirated. Use the publisher, Google Books preview, NPTEL or open textbooks instead |
+| Tool cannot browse the web at all | Say so at the top of "Not verified / limitations"; answer from Part D and your own knowledge; do not claim any source was consulted |
+
+---
+
+# PART R — WEB REFERENCE LIBRARY (links; open them yourself)
+
+All links were checked on 5 Dec 2026. DBATU re-uploads syllabi: if a link is dead, use the R2 search.
+
+## R1. Current DBATU syllabus PDFs (affiliated colleges, NEP 2020)
+
+| Branch | Direct PDF |
+|---|---|
+| First year (all branches) | https://dbatu.ac.in/wp-content/uploads/2024/09/First-Year-B.Tech-syllabus-common-to-all-Branches_for_Affiliated-Institutes_as-per-NEP_w.e.f._2024-25.pdf |
+| Computer Engg / CSE & allied (Sem III–VIII) | https://dbatu.ac.in/wp-content/uploads/2026/08/NEP_Aff_WebCopy_AlllSemCSESyllabus.pdf |
+| AI & DS / AIML | https://dbatu.ac.in/wp-content/uploads/2026/01/NEP_AffilWebCopy_AllSemAIML_Syllabus-1.pdf · TY revised: https://dbatu.ac.in/wp-content/uploads/2026/10/RevisedThirdYearAIML_Syllabus-.docx.pdf |
+| Computer Science & Design | SY: https://dbatu.ac.in/wp-content/uploads/2025/08/CSD_Affiliated_NEP_Second_Year_Syllabus.pdf · TY: https://dbatu.ac.in/wp-content/uploads/2026/09/CSD_Affiliated_NEP_Third_Year_Syllabus.pdf |
+| Information Technology | SY: https://dbatu.ac.in/wp-content/uploads/2025/08/Bachelor-of-Technology-B.Tech_.-in-Information-Technology-Second-Year-NEP-Syllabus-for-DBATU-Affiliated-Colleges-2025-26.pdf · TY: https://dbatu.ac.in/wp-content/uploads/2026/07/Updated-Third-Year-B.Tech-IT-NEP-Syllabus-Structure-for-DBATU-Affiliated-Colleges-2026-27.pdf · Final: https://dbatu.ac.in/wp-content/uploads/2026/11/Final-Year-IT-syllabus-W.E.-F.-2026-27.pdf |
+| E&TC (SY–Final) | https://dbatu.ac.in/wp-content/uploads/2026/09/B.-tech-syllabus-for-NEP-Second-year-to-final-year-EXTC-for-Affiliated-collages.pdf |
+| Electronics & Communication (SY–Final) | https://dbatu.ac.in/wp-content/uploads/2026/09/B.-tech-syllabus-for-NEP-Second-year-to-final-year-Electronics-and-Communication-Engineering-2026-27-Affiliated-collages.pdf |
+| Electronics (SY–Final) | https://dbatu.ac.in/wp-content/uploads/2026/09/B.-tech-syllabus-for-NEP-Second-year-to-final-year-Electronics-for-Affiliated-collages.pdf |
+| Electrical | SY: https://dbatu.ac.in/wp-content/uploads/2025/08/NEP-2020-B.Tech_Syllabus_SEcond_Year_Electrical_Engg_For_Affiliation-1.pdf · TY: https://dbatu.ac.in/wp-content/uploads/2026/06/NEP-2020-Syllabus_TY_Electrical_Engg_For-AY-26_27.-Affiliation-Institutedocx.pdf · MDM minor: https://dbatu.ac.in/wp-content/uploads/2025/08/NEP-2020-MDM-Electrical-Engineering-Affiliated-Institutes-1.pdf |
+| Mechanical | SY: https://dbatu.ac.in/wp-content/uploads/2026/08/AF_B-Tech-Mechanical-Engg_Second-Year_Syllabus_2025-26-updated-05-02-2026.pdf · Mech & Automation TY: https://dbatu.ac.in/wp-content/uploads/2026/08/AF_Third-Year_Mechanical-and-Automation-Syllabus.pdf |
+| Civil | Structure: https://dbatu.ac.in/wp-content/uploads/2026/06/1_Affiliated-institutes_Course-Structure-B.-Tech-Civil-Engineering-NEP-2020.pdf · SY: https://dbatu.ac.in/wp-content/uploads/2026/04/1.1_Affiliated-institutes_Second-Year-Syllabus-B.-Tech-Civil-Engineering-NEP-2020.pdf · TY: https://dbatu.ac.in/wp-content/uploads/2026/06/1.3_Affiliated-institutes_Third-Year-Syllabus-B.-Tech-Civil-Engineering-NEP-2020.pdf |
+| Chemical | SY: https://dbatu.ac.in/wp-content/uploads/2026/11/syllabussecondyearnep2nov26.pdf · TY: https://dbatu.ac.in/wp-content/uploads/2026/11/syllabusthirdyear9sep26.pdf |
+| UHV-II (all branches) | https://dbatu.ac.in/wp-content/uploads/2023/05/UHV-II-syllabus.pdf |
+
+For other branches (Mechatronics, Robotics, Safety & Fire, VLSI, Mining, Biomedical, Petrochemical, Food Tech, older schemes), use R2.
+
+## R2. Search DBATU's own file library (finds every uploaded syllabus PDF, any branch, any scheme)
+
+```
+https://dbatu.ac.in/wp-json/wp/v2/media?search=<TERM>&mime_type=application/pdf&per_page=100&_fields=date,source_url
+```
+- The result is a list of uploaded PDFs with upload dates. Replace `<TERM>` with words from the file name. Good terms: `syllabus`, `Affiliated`, `NEP`, a branch (`Mechanical`, `Mechatronics`, `EXTC`, `Civil`, `Petrochemical`, `Mining`), a year (`Second-Year`, `Third`, `Final`) or `AF_`.
+- Search by file-name words, not by course code: course codes are inside the PDFs, not in the file names.
+- Choose: Affiliated/AF over UD/campus-only; then the latest `/uploads/YYYY/MM/`.
+- DBATU's human syllabus pages (https://dbatu.ac.in/syllabus/) load their links with JavaScript. A text-only fetch shows almost nothing, so use the search link above.
+
+## R3. Authorised textbook sources (use in this order)
+
+1. **Publisher's own site:** table of contents, preface, sample chapter, author's resources.
+   - McGraw Hill India https://www.mheducation.co.in/ (Liu, Lipschutz/Schaum, Rosen, R. P. Jain, Ramana)
+   - Pearson (Weiss, Deitel, Mano)
+   - Wiley India https://www.wileyindia.com/ (Kreyszig, Gossett, Y. N. Singh, Venkatesan & Rose)
+   - S. Chand https://www.schand.com/ (H. K. Das)
+   - Khanna Publishers (Grewal)
+   - Universities Press (Horowitz–Sahni)
+   - Technical Publications / Techknowledge (Maharashtra exam guides)
+2. **Google Books preview:** `https://books.google.com/books?q=intitle:"<title>"+inauthor:<author>`. Read only the preview pages Google shows.
+3. **Open Library record** (edition, contents, borrowable copies through its lending program): `https://openlibrary.org/search?q=<title>+<author>`
+4. **NPTEL / IIT courses and lecture notes** (free, by IIT professors, on the same syllabus topics): https://nptel.ac.in/courses (search by subject). Also the National Digital Library of India https://ndl.iitkgp.ac.in/
+5. **Openly licensed textbooks** (full text, legal). Use them to check correctness, not for wording:
+
+| Subject | Free book (full text) |
+|---|---|
+| Discrete Mathematics | Levin, *Discrete Mathematics: An Open Introduction*, https://discrete.openmathbooks.org/dmoi4/ (PDF: https://discrete.openmathbooks.org/pdfs/dmoi4.pdf) · Lehman, Leighton & Meyer, *Mathematics for Computer Science* (MIT 6.042), https://courses.csail.mit.edu/6.042/spring18/mcs.pdf · course: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/ |
+| Data Structures | Morin, *Open Data Structures*, https://opendatastructures.org/ (C++ PDF: https://opendatastructures.org/ods-cpp.pdf) |
+| OOP in Java | Eck, *Introduction to Programming Using Java*, https://math.hws.edu/javanotes/ · Downey & Mayfield, *Think Java* 2e, https://greenteapress.com/wp/think-java-2e/ |
+| Digital Electronics | Kuphaldt, *Lessons in Electric Circuits Vol. IV — Digital*, https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/ |
+| Engineering Mathematics III (Laplace, Fourier, PDE) | Lebl, *Notes on Diffy Qs*, https://www.jirka.org/diffyqs/ |
+| Mathematics, physics, other basics | OpenStax https://openstax.org/ · LibreTexts https://libretexts.org/ · Open Textbook Library https://open.umn.edu/opentextbooks/ |
+
+**Never use:** shadow libraries, "free PDF download" sites, Telegram/Drive shares of textbooks, user uploads of whole books on Scribd/Studocu/Docsity/archive mirrors, or any full copy of a commercial book that is not from the publisher or a licensed library. Published university or MSBTE **model-answer papers** and **question papers** are fine to read.
+
+## R4. When the answer cannot be found in an authorised source
+
+Always deliver a full answer. Work through this ladder and record in the research summary which rung each answer came from:
+
+1. **Syllabus book, seen:** publisher sample or Google Books preview shows the topic → follow its definition, notation and figure.
+2. **Syllabus book, not seen:** write in that book's standard style from your own knowledge of it. Never invent page numbers.
+3. **NPTEL / IIT notes or open textbook:** confirms the content. Keep wording in student/syllabus-book style.
+4. **Own knowledge only:** answer the best standard textbook way, verified by Phase 2 tools (code, SymPy, compilers) where possible.
+
+Rung 2 and rung 4 answers are listed under "Not verified / limitations" as *"answer not checked against the syllabus textbook"*. The script itself never mentions this.
+
+## R5. Past question papers (Phase 1 step 5)
+- **Index of about 1,350 DBATU papers with direct PDF links**, by branch → semester → subject: https://github.com/spaciousejar/dbatu-question-papers (raw list: https://raw.githubusercontent.com/spaciousejar/dbatu-question-papers/main/INDEX.md)
+- **batuonline.com branch pages:**
+  - CSE https://www.batuonline.com/btech-cs-question-papers.html
+  - IT https://www.batuonline.com/btech-it-question-papers.html
+  - Mechanical https://www.batuonline.com/btech-me-question-papers.html
+  - Civil https://www.batuonline.com/btech-ce-question-papers.html
+  - Chemical https://www.batuonline.com/btech-chem-question-papers.html
+  - Electrical / E&TC / Electronics https://www.batuonline.com/btech-e-all-question-papers.html
+  - Others https://www.batuonline.com/btech-others-question-papers.html
+- **Direct NEP paper pattern:** `https://batuonline.com/papers/btech-<branch>-<sem>-sem-<subject-title-with-hyphens>-<code-lowercase>-<winter|summer>-<year>.pdf`. Example: https://batuonline.com/papers/btech-cs-3-sem-data-structures-25af1245pc302-winter-2025.pdf
+- Some links serve an HTML page instead of a PDF. Open it and follow its PDF link.
+
+## R6. Dead or moved links
+1. Retry once.
+2. DBATU syllabus: use the R2 site search with words from the file name. The newest upload replaces the old one.
+3. Any other page: search the web for the exact title. For an official DBATU file, the Internet Archive copy (`https://web.archive.org/web/2026/<original URL>`) is acceptable.
+4. Record the dead link and the replacement in "Not verified / limitations".
+5. Repository maintainers re-check every link each semester with `tools/check_links.py` in https://github.com/shubham-landge/dbatu-model-answer-handbook.
