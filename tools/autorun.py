@@ -43,8 +43,8 @@ RUN_NOTE = """You are running under tools/autorun.py: an unattended run with web
 code-execution sandbox. Nobody will answer questions. Follow OPERATING MODE exactly:
 - Use Phase 7.0 Level 1 (PDF). Install missing libraries with pip in the sandbox if needed.
 - Keep long text in sandbox files (work/…); write only short progress lines in the chat.
-- At the end, put every final file (ScriptN_source.pdf, ScriptN_2up.pdf, the research/key/check
-  reports as .md) in one folder, copy them to $OUTPUT_DIR if that variable is set, and list them
+- At the end, put every final file (ScriptN_source.pdf, ScriptN_2up.pdf, answer_key.md,
+  research.md, ScriptN_checks.md) in one folder, copy them to $OUTPUT_DIR if that variable is set, and list them
   with `ls -la` in the same command, so the files are returned to me.
 - Your very last line must be `AUTORUN-COMPLETE: <file names>` and only once every file exists."""
 
