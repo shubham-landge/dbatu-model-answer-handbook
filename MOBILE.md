@@ -7,7 +7,7 @@ Mobile page with copy buttons: **https://shubham-landge.github.io/dbatu-model-an
 | Way | Setup | Each paper | Real PDF files? |
 |---|---|---|---|
 | **A. Project / Gem** (recommended) | Once, on the web site in Chrome (desktop view) | Open the project in the app, attach the photo, type `start` | Claude and ChatGPT: yes, with their code/file tools on. Gemini: often HTML/text; save as PDF via Chrome → Share → Print |
-| **B. Short prompt** | None | Attach the photo, paste [`prompt/launcher.md`](prompt/launcher.md) (1.3k characters) | Same as A. Needs web browsing on, so the app can open the full prompt from its link |
+| **B. Short prompt** | None | Attach the photo, paste [`prompt/launcher.md`](prompt/launcher.md) (1.5k characters) | Same as A. Needs web browsing on, so the app can open the full prompt from its link |
 | **C. GitHub Actions** | Once: add your Anthropic API key as a repository secret | GitHub app → Actions → *Make model answers (autorun)* → Run workflow → paste the paper link | Yes; download from the run's Artifacts. Never stops early; billed to your API key |
 
 ## A. Set up once

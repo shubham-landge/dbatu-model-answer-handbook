@@ -29,7 +29,9 @@ Files land in `runs/<paper>-<time>/` with `run-log.md`. `--dry-run` checks the i
 | `subjects/<ID>.md` | One Part D subject entry per file (units, books, must-draw figures, checklists, common mistakes); see [`subjects/INDEX.md`](subjects/INDEX.md) |
 | `full/handbook-v12-full.md` | Everything in one file, for tools that accept very long input |
 | `tools/autorun.py` | Hands-off runner: paper in, PDFs out |
-| `prompt/launcher.md` | 1.3k-character prompt that makes the app open the full prompt from its link (for phones) |
+| `books/` | Textbook reference packs (notation, sign conventions, standard figures; no copied text) and links to openly licensed books; see [`books/INDEX.md`](books/INDEX.md). Phase 1 checks it first |
+| `docs/EVALUATION.md` | How to test whether a prompt change really improves accuracy |
+| `prompt/launcher.md` | 1.5k-character prompt that makes the app open the full prompt from its link (for phones) |
 | `.github/workflows/autorun.yml` | Runs `autorun.py` on GitHub, started from the GitHub app |
 | `docs/index.html` | The mobile page |
 | `tools/check_links.py` | Re-checks every link; run it each semester |
