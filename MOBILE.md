@@ -30,7 +30,7 @@ Mobile page with copy buttons: **https://shubham-landge.github.io/dbatu-model-an
 **Gemini (Gem)**
 1. gemini.google.com → Gems → New Gem. Instructions: paste `prompt/launcher.md`. Add `core-v12.md` as a file.
 2. Phone: Gemini app → the Gem → attach the photo → `start`.
-3. The Gemini app has no code execution, so it replies with the scripts as text (Level 3), not PDFs. To get the PDFs: github.com → this repo → `level3/` → Add file → Create new file → paste the whole reply → Commit. Then Actions → *Level 3 → PDF* → the run → Artifacts. See [level3/README.md](level3/README.md).
+3. The Gemini app cannot send files, so it gives the scripts as text (Level 3). Copy the reply, open https://shubham-landge.github.io/dbatu-model-answer-handbook/pdf.html , paste, tap **Read scripts → Save as PDF**, then make the 2-up print copy on the same page. Everything stays on the phone. (Other route: commit the reply to `level3/`; see [level3/README.md](level3/README.md).)
 
 ## C. Set up GitHub Actions once
 1. Get an API key at console.anthropic.com.

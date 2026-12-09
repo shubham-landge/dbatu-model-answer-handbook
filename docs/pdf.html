@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reply to PDF</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --muted:#5f5f5a; --line:#e2e2dc; --accent:#1f5fbf; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --card:#1f1f1d; --ink:#ececea; --muted:#a3a39d; --line:#33332f; --accent:#7aa7ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:1.35rem; margin:0 0 4px; } h2 { font-size:1.05rem; margin:0 0 8px; }
+  .sub, .note { color:var(--muted); } .note { font-size:.9rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:0 0 14px; }
+  textarea { width:100%; min-height:160px; font:13px/1.4 ui-monospace,Menlo,monospace; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  button, select, input[type=file] { font:inherit; }
+  button { width:100%; font-weight:600; padding:13px; border-radius:10px; border:0; background:var(--accent); color:#fff; margin-top:10px; }
+  button.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  select { width:100%; padding:10px; border-radius:8px; margin-top:10px; }
+  .status { min-height:1.4em; font-size:.9rem; margin-top:6px; }
+  ol { margin:0; padding-left:20px; }
+  #sheet { display:none; }
+
+  /* ---------- printed script (same layout as tools/level3_to_pdf.py) ---------- */
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm;
+          @top-left { content: "Model Answer – Practice Copy"; font: 7.5pt sans-serif; color:#333; padding-left: 21mm; }
+          @bottom-left { content: "Model Answer – Practice Copy"; font: 7.5pt sans-serif; color:#333; padding-left: 21mm; }
+          @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt sans-serif; color:#333; } }
+  @media print {
+    body { background:#fff; }
+    main { display:none; }
+    #sheet { display:block; font-family:"DejaVu Serif","Noto Serif","Times New Roman",Times,serif; font-size:11pt; line-height:1.42; color:#000; padding-left:21mm; }
+    .rule { position:fixed; top:0; bottom:0; left:19mm; border-left:0.6pt solid #000; }
+    .pb { break-before: page; }
+    #sheet p { margin:0 0 6pt; }
+    .qh { position:relative; margin-top:4pt; }
+    .qn { position:absolute; left:-20mm; width:18mm; font-weight:bold; }
+    #sheet table { border-collapse:collapse; margin:4pt 0 8pt; font-size:10pt; break-inside:avoid; }
+    #sheet th, #sheet td { border:0.6pt solid #000; padding:2pt 5pt; vertical-align:top; text-align:left; }
+    #sheet th { background:#f0f0f0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    #sheet ul, #sheet ol { margin:0 0 6pt; padding-left:18pt; }
+    #sheet pre { font:9.5pt "DejaVu Sans Mono","Courier New",monospace; white-space:pre-wrap; border-left:1.2pt solid #999; padding-left:6pt; break-inside:avoid; }
+    #sheet figure { margin:6pt 0 10pt; text-align:center; break-inside:avoid; }
+    #sheet figure svg { max-width:100%; height:auto; }
+    #sheet hr { display:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI reply → PDF</h1>
+  <p class="sub">For apps that write the scripts as text but cannot send files (Gemini, ChatGPT without tools). Everything runs on your phone; nothing is uploaded.</p>
+
+  <div class="card">
+    <h2>1 · Make the script PDF</h2>
+    <ol>
+      <li>In the AI app, copy the whole reply that contains <code>### SCRIPT 1</code> (and Script 2, if it is in another reply, paste it below the first).</li>
+      <li>Paste it here and tap <b>Read scripts</b>.</li>
+      <li>Pick a script and tap <b>Save as PDF</b>. In the print screen choose <b>Save as PDF</b> (Android) or <b>Share → Save to Files</b> (iPhone).</li>
+    </ol>
+    <textarea id="reply" placeholder="Paste the AI's reply here"></textarea>
+    <button id="read">Read scripts</button>
+    <select id="pick" hidden></select>
+    <button id="print" hidden>Save as PDF</button>
+    <div class="status" id="s1" role="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Make the 2-pages-per-sheet print copy</h2>
+    <p class="note">Choose the PDF you saved in step 1. You get <code>…_2up.pdf</code>: A4 landscape, two pages side by side. Print it at Actual size / 100%.</p>
+    <input type="file" id="src" accept="application/pdf">
+    <div class="status" id="s2" role="status"></div>
+  </div>
+
+  <p class="note">Same layout as <code>tools/level3_to_pdf.py</code>: question numbers in the margin, each main question on a new page, “Model Answer – Practice Copy” on every page.</p>
+</main>
+<div id="sheet"></div>
+<script>
+const LABEL = "Model Answer – Practice Copy";
+const $ = id => document.getElementById(id);
+let scripts = [];
+
+function splitScripts(text) {
+  const re = /^(#{1,6})\s*\**\s*SCRIPT\s+(\d+)\b.*$/gim;
+  const heads = [...text.matchAll(re)];
+  return heads.map((m, i) => {
+    const level = m[1].length, start = m.index + m[0].length;
+    let stop = i + 1 < heads.length ? heads[i + 1].index : text.length;
+    const other = new RegExp("^#{1," + level + "}\\s+(?!\\**\\s*SCRIPT)", "gim");
+    other.lastIndex = start;
+    const n = other.exec(text);
+    if (n && n.index < stop) stop = n.index;
+    return { num: m[2], title: m[0].replace(/^#+\s*/, "").replace(/\*/g, ""), md: text.slice(start, stop) };
+  });
+}
+
+function scriptHtml(md) {
+  md = md.replace(/\[cite:[^\]]*\]/g, "").replace(/^[ \t]*>.*$\n?/gm, "");
+  md = md.replace(/\n(?=[ \t]*\(?(?:[ivx]{1,4}|[a-h])\)\s)/g, "\n\n");
+  const figs = [];
+  md = md.replace(/```\s*svg\s*\n([\s\S]*?)```/gi, (_, s) => { figs.push(s.trim()); return `\n\nFIGURE${figs.length - 1}END\n\n`; });
+  md = md.replace(/\$([^$\n]{1,80})\$/g, (_, t) =>
+    t.replace(/_\{([^}]*)\}|_(\w)/g, (_, a, b) => `<sub>${a || b}</sub>`).replace(/\^\{([^}]*)\}|\^(\w+)/g, (_, a, b) => `<sup>${a || b}</sup>`));
+  const out = []; let last = null, seen = false;
+  for (const ln of md.split("\n")) {
+    const m = ln.match(/^\s*\*\*\s*Q\.?\s*(\d+)/);
+    if (m) { if (seen && m[1] !== last) out.push('\n<div class="pb"></div>\n'); last = m[1]; seen = true; }
+    out.push(ln);
+  }
+  let html = marked.parse(out.join("\n"));
+  let lastQ = null;
+  html = html.replace(/<p><strong>\s*(Q\.?\s*\d+\s*\)?(?:\s*[A-C]\))?)\s*/g, (_, label) => {
+    const key = label.replace(/\s+/g, ""); const show = key === lastQ ? "" : label.trim(); lastQ = key;
+    return `<p class="qh"><span class="qn">${show}</span><strong>`;
+  });
+  figs.forEach((svg, i) => { html = html.replace(new RegExp(`<p>FIGURE${i}END</p>|FIGURE${i}END`), () => `<figure>${svg}</figure>`); });
+  return html;
+}
+
+$("read").onclick = () => {
+  scripts = splitScripts($("reply").value);
+  const pick = $("pick");
+  pick.innerHTML = scripts.map((s, i) => `<option value="${i}">${s.title.slice(0, 70)}</option>`).join("");
+  pick.hidden = $("print").hidden = scripts.length === 0;
+  $("s1").textContent = scripts.length
+    ? `Found ${scripts.length} script(s). Pick one and tap Save as PDF.`
+    : "No '### SCRIPT 1' heading found. Ask the AI to print the scripts in the Phase 7.0 Level 3 layout.";
+};
+
+$("print").onclick = () => {
+  const s = scripts[+$("pick").value];
+  $("sheet").innerHTML = `<div class="rule"></div>` + scriptHtml(s.md);
+  document.title = `Script${s.num}_source`;
+  setTimeout(() => window.print(), 300);
+};
+
+async function twoUp(bytes) {
+  const { PDFDocument, rgb } = PDFLib;
+  const src = await PDFDocument.load(bytes);
+  const out = await PDFDocument.create();
+  const MM = 72 / 25.4, W = 841.89, H = 595.28, m = 5 * MM, gut = 4 * MM;
+  const cw = (W - 2 * m - gut) / 2, ch = H - 2 * m;
+  const pages = await out.embedPages(src.getPages());
+  for (let i = 0; i < pages.length; i += 2) {
+    const page = out.addPage([W, H]);
+    for (let k = 0; k < 2 && i + k < pages.length; k++) {
+      const p = pages[i + k], sc = Math.min(cw / p.width, ch / p.height);
+      const w = p.width * sc, h = p.height * sc, x = m + k * (cw + gut) + (cw - w) / 2, y = m + (ch - h) / 2;
+      page.drawPage(p, { x, y, width: w, height: h });
+      page.drawRectangle({ x, y, width: w, height: h, borderColor: rgb(0xB8/255, 0xC2/255, 0xD1/255), borderWidth: 0.5 });
+    }
+  }
+  return { bytes: await out.save(), sheets: out.getPageCount(), pages: pages.length };
+}
+
+$("src").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const r = await twoUp(await f.arrayBuffer());
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([r.bytes], { type: "application/pdf" }));
+    a.download = f.name.replace(/(_source)?\.pdf$/i, "") + "_2up.pdf";
+    document.body.appendChild(a); a.click(); a.remove();
+    $("s2").textContent = `Made ${a.download}: ${r.pages} pages on ${r.sheets} sheets.`;
+  } catch (err) { $("s2").textContent = "Could not read that PDF: " + err.message; }
+};
+</script>
+</body>
+</html>
