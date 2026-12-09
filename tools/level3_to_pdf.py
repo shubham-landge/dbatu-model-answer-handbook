@@ -93,7 +93,7 @@ def inline_math(s: str) -> str:
 def script_html(md_text: str, title: str) -> str:
     import markdown
     md_text = re.sub(r"\[cite:[^\]]*\]", "", md_text)
-    md_text = re.sub(r"^(>.*\S)[ \t]*$", r"\1  ", md_text, flags=re.M)  # keep header lines apart
+    md_text = re.sub(r"^[ \t]*>.*$\n?", "", md_text, flags=re.M)  # no university/subject header block
     # "i) …", "ii) …" written on consecutive lines: keep each on its own line
     md_text = re.sub(r"\n(?=[ \t]*\(?(?:[ivx]{1,4}|[a-h])\)\s)", "\n\n", md_text)
     figs: list[str] = []
@@ -184,8 +184,7 @@ def main() -> int:
     out = args.out or args.reply.with_name(args.reply.stem + "-pdf")
     out.mkdir(parents=True, exist_ok=True)
     chrome = find_chrome()
-    m = re.search(r"Subject[^:\n]*:\**\s*([^\n|*]+)", text)
-    header = (m.group(1).strip() + " · " if m else "") + LABEL
+    header = LABEL  # running header: label only, no subject code/name
     with tempfile.TemporaryDirectory() as tmp:
         for num, md_text in scripts:
             page = Path(tmp) / f"Script{num}.html"

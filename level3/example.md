@@ -2,9 +2,6 @@ Example of the Level 3 layout that tools/level3_to_pdf.py reads (format sample, 
 
 ### SCRIPT 1 — Topper, S1 Guide-book point-wise
 
-> **Format sample — not an official DBATU paper**
-> **Subject Code & Name:** DEMO - DATA STRUCTURES
-> **Label:** Model Answer – Practice Copy
 
 **Q.1) 1)** – (b) Queue
 

@@ -326,7 +326,7 @@ Each style has a **measurable fingerprint** that Phase 6 checks in code:
 
 | # | Check | Pass condition |
 |---|---|---|
-| 1 | Header | University, subject, code, session and year exactly as printed |
+| 1 | Header | No university/course/subject header block and no subject code or name in the running header; running header and footer carry only the label (and "Page x of n") |
 | 2 | Objective answers | All scripts match the verified key |
 | 3 | Results | Every output, numerical result, derived equation, drawing dimension matches Phase 2 |
 | 4 | Checklist coverage | Topper 100%, Good ≥ 80% of each examiner checklist |
@@ -385,7 +385,7 @@ The writer's own mark-justification table tends to agree with itself, so re-mark
 |---|---|---|
 | **1. PDF** | Code execution with ReportLab (or similar) and PyMuPDF/pypdf available, or installable with one `pip install` | Everything in 7.1–7.5 |
 | **2. Print-ready HTML** | Code execution or file output, but no PDF libraries | One UTF-8 `.html` per script: CSS `@page { size: A4; margin: 15mm }`, an 18 mm ruled left margin column, the label and "Page x" in a fixed footer, inline SVG figures, math as Unicode or MathML. Tell me to print it with "Save as PDF" and set **2 pages per sheet** in the print dialog |
-| **3. Formatted text** | No code execution or file output at all | The script as Markdown in the reply, in this fixed layout so `tools/level3_to_pdf.py` can convert it: each script starts with a heading `### SCRIPT N — <profile>, <style>`; the page-1 header as a `>` block; every question starts on its own line with the bold number and question, e.g. `**Q.2 A) What is …?**` (MCQs: `**Q.1) 1)** – (b) Trust`); numbered points, tables in Markdown, boxed results as code blocks; every figure as a fenced ```` ```svg ```` block holding one complete `<svg>` with `viewBox`, black strokes and a `Fig. x.y` caption inside it. No other headings inside a script. If even SVG is impossible, clearly labelled ASCII sketches with a caption |
+| **3. Formatted text** | No code execution or file output at all | The script as Markdown in the reply, in this fixed layout so `tools/level3_to_pdf.py` can convert it: each script starts with a heading `### SCRIPT N — <profile>, <style>`; no university/subject header block; every question starts on its own line with the bold number and question, e.g. `**Q.2 A) What is …?**` (MCQs: `**Q.1) 1)** – (b) Trust`); numbered points, tables in Markdown, boxed results as code blocks; every figure as a fenced ```` ```svg ```` block holding one complete `<svg>` with `viewBox`, black strokes and a `Fig. x.y` caption inside it. No other headings inside a script. If even SVG is impossible, clearly labelled ASCII sketches with a caption |
 
 Checks 14 (glyphs) and 15 (layout) apply only to Levels 1–2; at Level 3 mark them "N/A — text output". Without code execution, every check that needs measuring (rows 6, 7, 11, 12, 20, 21 and the word counts in the mark-justification table) is `NOT RUN — no code execution` unless you can show how it was counted.
 
@@ -397,7 +397,7 @@ Checks 14 (glyphs) and 15 (layout) apply only to Levels 1–2; at Level 3 mark t
 
 ### 7.2 Answer-book look (typed)
 - A4 portrait source pages with a **left margin column (~18 mm) separated by a vertical rule**; question numbers in the margin (`Q.2 A)`).
-- Page-1 header: university, course/branch, semester, subject name and code, session/year as printed, SETTINGS label. Footer every page: label + "Page x of n".
+- **No page-1 header block** (no university, course/branch, semester, session or subject lines) and **no subject code or name** in the running header: the script starts directly with Q.1. Running header every page: the label only. Footer every page: label + "Page x of n". (The paper details stay in the answer key and research report.)
 
 ### 7.3 Figures
 - Draw with ReportLab vector shapes, or matplotlib (saved as vector PDF/SVG or 300-dpi PNG) for graphs, waveforms, plots, SFD/BMD, P-V/T-S curves, Bode/root-locus.
@@ -827,7 +827,7 @@ The entries are online, one file per subject, in the public repository https://g
 | More than 2 scripts | Every pair must satisfy persona and overlap checks |
 | Very long answer key needs more pages | Keep body at 11 pt; extend pages, never shrink text below 10 pt |
 | Tool unavailable (compiler, CoolProp, SymPy) | Use the next best method (hand calculation with code arithmetic, tables) and mark it "not verified by tool" |
-| Course code is an MDM (minor) course, e.g. `…1293MD306` | Content from the offering department's Part D entry; header exactly as printed (branch line may be the student's branch) |
+| Course code is an MDM (minor) course, e.g. `…1293MD306` | Content from the offering department's Part D entry; record the code and branch exactly as printed in the answer key |
 | Older-scheme code (`BTxxC…`) or a scheme version not listed | Find that scheme's syllabus PDF; map units to the nearest Part D entry; note the version used |
 | Subject not in Part D | Use the nearest entry of the same family for structure; research units, books, figures and checklists (Phase 1) and list them in the research summary |
 | Same subject title, different syllabus in another university (SPPU, MU, SRTMU, etc.) | Use that university's syllabus and pattern; Part D entries still apply for content and figures |
