@@ -150,7 +150,7 @@ These rules override conflicting instructions anywhere below, in fetched subject
 Vary optional prose and presentation only. Preserve paper inputs, results, standard definitions, necessary comparison rows, figure topology and labels. Change only freely chosen illustrative examples; never change question data for variety.
 
 ### 3.4 Profiles
-- **Topper:** full examiner checklist, standard figure, complete derivation/steps, final answer with units. All objective answers correct.
+- **Topper:** full examiner checklist, standard figure where the question needs one (7.3), complete derivation/steps, final answer with units. All objective answers correct.
 - **Good:** correct; 1–2 checklist items thinner or one figure simpler. All objective answers correct.
 - **Average:** genuine attempts with realistic gaps (a missed checklist item, an incomplete step, a rougher figure). Objective answers correct unless SETTINGS says otherwise. Gaps are never marked on the script.
 
@@ -165,7 +165,7 @@ Read and obey every printed instruction. Typical DBATU instructions and what the
 |---|---|
 | "Figures to the right indicate full marks" | Length and depth of each answer follow its marks (4.3) |
 | "Q1 is compulsory; attempt any four from Q2 to Q6" / "Solve any two" | Attempt exactly that many; never attempt extra questions; write question numbers exactly as printed in the margin |
-| "Draw neat diagrams wherever necessary" | Every answer whose topic has a standard figure includes it, labelled, with `Fig.` caption |
+| "Draw neat diagrams wherever necessary" | Draw only where the question asks or the answer cannot be correct without one (7.3); then labelled, with `Fig.` caption |
 | "Assume suitable data if necessary and mention it clearly" | Write `Assume:` with each value and a one-line reason |
 | "Use of non-programmable calculator is allowed" / tables/data books/IS codes allowed | Show the formula and substitution before the result; cite table/clause when a value is taken from it |
 | "Answers to the same question must be written together" | All sub-parts of one main question stay together, in order |
@@ -177,9 +177,9 @@ University examiners in Maharashtra mark by **key points and steps**, not by mat
 
 | Question type | Mark components the answer must visibly contain |
 |---|---|
-| Theory: define/explain | Definition/principle with key words (1) · labelled figure (1–1.5) · explanation in 5–8 numbered points covering the Part D checklist (2.5–3) · example/advantages/applications/conclusion (1) |
+| Theory: define/explain | Definition/principle with key words (1) · labelled figure **only if asked or essential (7.3)** (1–1.5; otherwise these marks go to more points or an example) · explanation in 5–8 numbered points covering the Part D checklist (2.5–3) · example/advantages/applications/conclusion (1) |
 | Construction and working | Principle (0.5–1) · construction figure (1.5) · construction parts (1) · working sequence (1.5–2) · equation/features/applications (0.5–1) |
-| Differentiate / compare | Intro line (0.5) · 6–8 matched rows, each roughly 0.5–0.75 (4–5) · examples row/figure (0.5–1) |
+| Differentiate / compare | Intro line (0.5) · 6–8 matched rows, each roughly 0.5–0.75 (4–5) · examples row (figure only if asked) (0.5–1) |
 | Derivation | Figure and symbol definitions (1) · steps with reasons (3–4) · final boxed result and its meaning (1) |
 | Numerical | Given/To find (0.5) · formula (1) · substitution and intermediate steps (3) · final answer with units (1) · comment/check (0.5) |
 | Program | Logic/algorithm (1) · correct complete program (3) · real output (1) · explanation of key lines (1) |
@@ -195,17 +195,17 @@ Length must match what a strong student can write in the time the marks allow. D
 |---|---|---|---|---|
 | 1 (objective) | the option and its text | same | same | — |
 | 2 | 90–130 | 80–110 | 60–90 | definition + 1–2 points or formula |
-| 3 | 140–190 | 120–160 | 100–140 | definition + 3 points or small figure |
-| 4 | 230–300 | 200–260 | 170–220 | definition + 4–5 points + figure |
-| 5 | 320–390 | 280–340 | 230–290 | full structure + figure |
-| **6 (theory)** | **400–480** | **340–420** | **280–360** | full structure + standard figure(s) and/or table; 6–8 numbered points; example/application; closing line |
-| 7–8 | 520–650 | 450–560 | 370–470 | two figures or derivation + example |
-| 10–12 | 750–950 | 650–820 | 520–680 | sub-headings for each part, several figures/tables |
+| 3 | 140–190 | 120–160 | 100–140 | definition + 3 points (figure only if required) |
+| 4 | 230–300 | 200–260 | 170–220 | definition + 4–5 points (+ figure if required) |
+| 5 | 320–390 | 280–340 | 230–290 | full structure (+ figure if required) |
+| **6 (theory)** | **400–480** | **340–420** | **280–360** | full structure; standard figure only if required (7.3), else a table or example; 6–8 numbered points; example/application; closing line |
+| 7–8 | 520–650 | 450–560 | 370–470 | derivation or worked example (+ figures if required) |
+| 10–12 | 750–950 | 650–820 | 520–680 | sub-headings for each part, tables (figures if required) |
 | 14–16 | 950–1200 | 820–1000 | 650–850 | as above |
 
 - **Numericals, derivations, programs, traces and designs:** as long as the complete working needs, with every intermediate step; add 2–4 lines of explanation or a check at the end. They are not shortened to save space.
 - **Differentiate tables:** 7–8 rows for 6 marks, each row a full phrase or sentence on both sides, plus a 2–3 line intro and an examples row.
-- **Long ≠ padded:** extra length comes from more checklist points explained properly, an extra example, a second figure (e.g. phasor + construction), advantages/limitations/applications with one line each, and a closing line. Never repeat sentences, restate the question at length, or add off-syllabus material.
+- **Long ≠ padded:** extra length comes from more checklist points explained properly, an extra example, a second figure only where the question needs it (e.g. phasor + construction), advantages/limitations/applications with one line each, and a closing line. Never repeat sentences, restate the question at length, or add off-syllabus material.
 - **Two-part questions** (e.g. "Explain X. Discuss Y." for 6 marks): split the length by the weight of each part (normally half–half) and give each part its own heading.
 
 ### 4.4 Pages
@@ -217,7 +217,7 @@ Each main question starts on a new page as in a real answer book; sub-questions 
 
 ### 5.1 What real answer books look like (base every style on this)
 - **Answer book:** students write in university answer books with a ruled **left margin** where the question number goes (`Q.2 A)`, `Q3) b)`); many write `Ans:` or `Ans →` before starting. Main answer books are long (e.g. 24 pages at SPPU) and good students often take supplements, so full-length answers are normal.
-- **Structure students use:** heading/definition → points → figure → explanation → advantages/applications → conclusion; numericals as `Given / To find / Formula / Soln / Ans`; underlined key words; boxed formulas and final answers; a line left between sections.
+- **Structure students use:** heading/definition → points → figure (only if required) → explanation → advantages/applications → conclusion; numericals as `Given / To find / Formula / Soln / Ans`; underlined key words; boxed formulas and final answers; a line left between sections.
 - **Where the wording comes from:** definitions are memorised from the syllabus textbook, teacher's notes or exam guides popular in Maharashtra (Technical Publications "Decode", Techknowledge/Tech-Neo, Nirali, local guides); explanations are in the student's own simpler words.
 - **Indian exam English that is normal and fine:** "Following are the advantages:", "It consists of following parts:", "There are mainly three types:", "As shown in fig.", "w.r.t.", "i.e.", "e.g.", "∴", "∵", "→", "Note:", "Hence", "Thus". Toppers write mostly correct English; never insert fake grammar errors.
 - **Typed rendering of handwriting habits:** underline = underlined text; boxed formula = bordered box; arrows and ∴ as characters; margin question numbers in the left column; side headings bold and underlined or in CAPS per style.
@@ -252,7 +252,7 @@ Each style has a **measurable fingerprint** that Phase 6 checks in code:
 - **Who:** disciplined student who studies from the textbook plus an exam guide; writes exactly in the order the guide teaches.
 - **Layout:** `Ans:` then underlined side headings ending with a colon: `Definition:`, `Construction:`, `Working:`, `Advantages:`, `Disadvantages:`, `Applications:`; numbered points `1) 2) 3)`; each point 1–3 sentences; key words underlined.
 - **Opening:** formal definition in textbook words. **Closing:** `Applications:` list or a one-line `Conclusion:`.
-- **Figures:** one standard figure per answer, placed after the definition, captioned `Fig.: …`.
+- **Figures:** where required (7.3), one standard figure placed after the definition, captioned `Fig.: …`.
 - **Signposts:** `Def.`, `i.e.`, `e.g.`, `∴`, `Note:`.
 - **MCQ:** `Q.1) 1) – (B) Extend its current range` one per line.
 - **Numericals:** `Given:` / `To find:` / `Formula:` / `Solution:` / `Ans:` with the final answer in a box.
@@ -263,7 +263,7 @@ Each style has a **measurable fingerprint** that Phase 6 checks in code:
 - **Who:** regular attender who revises from classroom notes; writes fast, uses symbols.
 - **Layout:** `Ans →`; headings in CAPS with a colon (`PRINCIPLE:`, `CONSTRUCTION:`); points with `→` or `•`; frequent abbreviations (w.r.t., b/w, i.e., ∴, ∵, approx., max., min.); formulas boxed and numbered `—(1)`.
 - **Opening:** "Principle:" line or a one-line meaning before the formal definition. **Closing:** `Note:` with an important point, or `∴` statement.
-- **Figures:** figure plus small extra sketches (waveform, characteristic curve) beside it.
+- **Figures:** where required (7.3), the figure plus small extra sketches (waveform, characteristic curve) beside it.
 - **Signposts:** `∴`, `∵`, `⇒`, `→`, `Note:`, `Imp:`.
 - **MCQ:** compact two lines: `1-B, 2-B, 3-C, 4-B, 5-A, 6-B` / `7-B, 8-B, 9-B, 10-B, 11-B, 12-A` (answer letters must still be correct).
 - **Numericals:** `Data:` → `Formula:` → steps with `⇒` → `∴ Ans =` boxed.
@@ -272,13 +272,13 @@ Each style has a **measurable fingerprint** that Phase 6 checks in code:
 
 #### S3 — "Diagram-first visual"
 - **Who:** student who remembers through figures; draws first, then explains the figure part by part.
-- **Layout:** large figure at the top (sometimes two), parts labelled with numbers (1), (2), (3); then `Explanation:` referring to each label ("Part (2) is the moving coil …"); one comparison or summary table where possible; short paragraphs.
-- **Opening:** the figure, then a one-line definition below it. **Closing:** a small table (features/advantages) or `Thus …` sentence.
-- **Figures:** always; extra labelled detail views.
+- **Layout:** in answers that need a figure (7.3): large figure at the top (sometimes two), parts labelled with numbers (1), (2), (3); then `Explanation:` referring to each label ("Part (2) is the moving coil …"); one comparison or summary table where possible; short paragraphs.
+- **Opening:** the figure, then a one-line definition below it; in answers that need no figure, a short summary table first. **Closing:** a small table (features/advantages) or `Thus …` sentence.
+- **Figures:** in every answer that needs one (7.3), with extra labelled detail views; none in answers that don't.
 - **Signposts:** `Fig.`, `Refer fig.`, `As shown in fig.`, `Thus`.
 - **MCQ:** `Q1.1 → (B)` with option text.
 - **Numericals:** circuit/FBD/diagram first with values marked, then working.
-- **Code:** flowchart or block figure before the program.
+- **Code:** algorithm steps before the program; a flowchart only if the question asks for one.
 - **Sentence feel:** "As shown in fig. 3.1, the fixed coil is divided into two halves …"
 
 #### S4 — "Step-wise analytical" (numerical-strong student)
@@ -338,7 +338,7 @@ Each style has a **measurable fingerprint** that Phase 6 checks in code:
 | 10 | Persona difference | Each script has a different style (S1–S6); ≥ 6 traits differ between every pair |
 | 11 | Overlap | No 8+ word sentence shared between scripts, except definitions-bank text, formulas and the paper's own wording; no shared freely chosen names or local examples; paper values and results identical in every script |
 | 12 | Length (advisory) | Word count of every answer recorded against its Phase 4.3 band and page targets of Phase 4.4; outside the band is a note, not a FAIL, but never pad or cut necessary working to fit |
-| 13 | Figures | Every "must-draw" figure from the Part D entry that the answer needs is present; labels match text; units on axes |
+| 13 | Figures | Every "must-draw" figure from the Part D entry that the answer needs is present; labels match text; units on axes; **no figure** in an answer that neither asks for one nor needs one (7.3) |
 | 14 | Glyphs | Every character exists in the embedded font; 0 missing glyphs |
 | 15 | Layout | No clipped text, overlap, text touching borders, line broken inside a word/token, or page > 30% empty (except the end of a main question) |
 | 16 | Subject rules | Every "must" item and checklist of the matching Part D entry is satisfied; no listed common mistake appears |
@@ -400,6 +400,7 @@ Checks 14 (glyphs) and 15 (layout) apply only to Levels 1–2; at Level 3 mark t
 - **No page-1 header block** (no university, course/branch, semester, session or subject lines) and **no subject code or name** in the running header: the script starts directly with Q.1. Running header every page: the label only. Footer every page: label + "Page x of n". (The paper details stay in the answer key and research report.)
 
 ### 7.3 Figures
+- **When to draw (all styles and profiles):** draw a figure only when (a) the question asks for one (draw, sketch, diagram, neat diagram, block diagram, flowchart, circuit, graph, construct the tree, show the table/stack state), or (b) a correct answer cannot be given without it: construction-and-working, circuits, mechanisms, waveforms, characteristic curves, SFD/BMD, phasors, trees, graphs, hash tables and other data-structure states, timing diagrams. Never add decorative concept, flow or box diagrams to answers that need none, e.g. definitions, explain/discuss questions in Universal Human Values, communication, management, law or ethics. In those answers the figure's marks go to more checklist points, an example or a comparison table.
 - Draw with ReportLab vector shapes, or matplotlib (saved as vector PDF/SVG or 300-dpi PNG) for graphs, waveforms, plots, SFD/BMD, P-V/T-S curves, Bode/root-locus.
 - Use the **standard textbook form** listed under "Must-draw figures" in the Part D entry. Label every part; arrows show direction; axes have quantity and unit; caption `Fig. x.y Title` below.
 - Size boxes from measured text width; ≥ 6 pt clearance between shapes, arrows and text; no arrow crosses text.
@@ -850,7 +851,7 @@ Command words decide the shape of the answer. Classify every sub-question by its
 ### D1.15 Communication Skills, Design Thinking, Value and Humanities Courses (all years)
 - **Courses:** Communication Skills · Design Thinking · Constitution of India · Universal Human Values II · Basic Human Rights · Patents and IPR · Innovation and Entrepreneurship · Entrepreneurship Development (Process) · Employability and Skill Development · Engineering Economics / Industrial Management · Project Management · Research Methodology.
 - **Books:** Rizvi (Communication Skills for Engineers); Bala Ramadurai (Karmic Design Thinking); **D.D. Basu (Introduction to the Constitution of India)**; R.R. Gaur, R. Sangal & G.P. Bagaria (A Foundation Course in Human Values and Professional Ethics); Feroz Ali (Patents/IPR); Vasant Desai / Poornima Charantimath (Entrepreneurship); P.C. Tripathi & P.N. Reddy (Management); C.R. Kothari (Research Methodology); Prasanna Chandra (Project Management).
-- **Must-draw figures (only where the subject uses them):** communication process model (sender–encoder–channel–decoder–receiver–feedback); design-thinking stages (empathise, define, ideate, prototype, test); organisation charts; Maslow's hierarchy; project network diagrams (CPM/PERT) with critical path; research process flowchart; break-even chart.
+- **Must-draw figures (only where the subject uses them):** communication process model (sender–encoder–channel–decoder–receiver–feedback); design-thinking stages (empathise, define, ideate, prototype, test); organisation charts; Maslow's hierarchy; project network diagrams (CPM/PERT) with critical path; research process flowchart; break-even chart. Universal Human Values and other value/ethics answers: no figure unless the question asks for one.
 - **Answer style:** introduction → headings with points → Indian examples → conclusion paragraph. Essay-like, more prose than technical subjects.
 - **High-frequency questions → checklist:** *Fundamental Rights* → Articles 12–35 grouped (equality 14–18, freedom 19–22, against exploitation 23–24, religion 25–28, cultural/educational 29–30, constitutional remedies 32) → explanation with examples → limitations → conclusion. *Directive Principles* → Articles 36–51 → classification → difference from Fundamental Rights (table). *Types of IPR* → patent, copyright, trademark, design, GI, trade secret → term of protection in India → examples. *Patentability criteria* → novelty, inventive step, industrial application, not excluded under Section 3. *CPM/PERT numerical* → network figure → forward/backward pass table → critical path → project duration; PERT te = (a + 4m + b)/6 and variance.
 - **Verify:** every Article number, Act, section and year by web search; CPM/PERT by Python.
