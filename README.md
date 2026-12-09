@@ -32,7 +32,7 @@ Files land in `runs/<paper>-<time>/` with `run-log.md`. `--dry-run` checks the i
 | `tools/level3_to_pdf.py`, `level3/` | Turn a text-only (Level 3) reply, e.g. from the Gemini app, into the two PDFs; on a phone, commit the reply to `level3/` and the *Level 3 → PDF* workflow returns them |
 | `books/` | Textbook reference packs (notation, sign conventions, standard figures; no copied text) and links to openly licensed books; see [`books/INDEX.md`](books/INDEX.md). Phase 1 checks it first |
 | `docs/EVALUATION.md` | How to test whether a prompt change really improves accuracy |
-| `prompt/launcher.md` | 1.5k-character prompt that makes the app open the full prompt from its link (for phones) |
+| `prompt/launcher.md` | 1.7k-character prompt that makes the app open the full prompt from its link (for phones) |
 | `prompt/launcher-10-high.md` | 4.7k-character prompt for 10 varied high-scoring scripts (each 51+/60, all MCQs right) in 3 batches; works in any chat app, no API key |
 | `.github/workflows/autorun.yml` | Runs `autorun.py` on GitHub, started from the GitHub app |
 | `docs/index.html` | The mobile page |
