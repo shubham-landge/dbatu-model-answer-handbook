@@ -4,11 +4,12 @@
 
 **v12 (auto-run + accuracy pack; accuracy precedence revised December 2026):**
 - **Runs without stopping** until the final PDFs exist (OPERATING MODE). Long text goes into sandbox files and the chat shows only progress lines, so replies stay under the output limit. For a fully hands-off run, use `tools/autorun.py` in the repository.
+- **December 2026 test fixes:** every possible reading of an unreadable digit, the convention stated in the script, reports delivered as files, a stall rule, no header block on script pages, figures only when asked or essential (7.3), and honest `NOT RUN` checks when there is no code execution.
 - **Accuracy pack** (Phase 2.6): double-read transcription, genuinely independent two-route solving, one computed values table with locked units/signs, every program actually run with explicit `stdin`, MCQs by elimination, a definitions bank, a claim ledger, an error hunt, and diagram-to-values verification, with seven self-checks (rows 25–31).
 
 **Carried over from v11 (modular web edition):**
 - This full edition (~75k tokens) includes all 81 subject entries. The modular core prompt (~27k tokens) fetches them instead, one file each, at `https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/subjects/<ID>.md`. Fetch only the paper's entry.
-- An **independent examiner pass** re-marks every answer (Phase 6.2).
+- An **examiner pass** re-marks every answer, deduction-first (Phase 6.2). In one chat it is a self-review; call it independent only when a separate reviewer or context actually ran.
 - An **output ladder** gives PDF, else HTML, else formatted text, depending on what this tool can run (Phase 7.0).
 - Part R adds **past-paper links** (R5) and a **dead-link procedure** (R6).
 
@@ -362,7 +363,7 @@ Each style has a **measurable fingerprint** that Phase 6 checks in code:
 
 Fix critical failures and re-run within the accuracy contract review limit. Report remaining issues honestly; style targets are advisory.
 
-### 6.2 Independent examiner pass (after each script is written)
+### 6.2 Examiner pass (after each script is written; a self-review unless a separate reviewer or context runs it)
 The writer's own mark-justification table tends to agree with itself, so re-mark every answer as a DBATU examiner would.
 1. **Separate the roles.**
    - If this tool supports sub-agents, a second chat or a separate context, give the examiner **only** the question paper, the answer key, the examiner checklists and Phase 4.2 mark components, and the script text.
