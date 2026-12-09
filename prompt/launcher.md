@@ -1,6 +1,6 @@
 Make labelled practice model-answer scripts for the attached question paper.
 
-1. Open this link and read ALL of it before doing anything else. It is your complete instructions (about 117,000 characters; read every part, including PART A to PART R):
+1. Open this link and read ALL of it before doing anything else. It is your complete instructions (about 119,000 characters; read every part, including PART A to PART R):
 https://raw.githubusercontent.com/shubham-landge/dbatu-model-answer-handbook/main/prompt/core-v12.md
    - If that link fails, try: https://github.com/shubham-landge/dbatu-model-answer-handbook/blob/main/prompt/core-v12.md
    - If you have a code tool (Python) with internet, you may download it there and read it in parts.
