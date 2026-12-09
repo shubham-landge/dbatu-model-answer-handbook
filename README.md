@@ -29,6 +29,7 @@ Files land in `runs/<paper>-<time>/` with `run-log.md`. `--dry-run` checks the i
 | `subjects/<ID>.md` | One Part D subject entry per file (units, books, must-draw figures, checklists, common mistakes); see [`subjects/INDEX.md`](subjects/INDEX.md) |
 | `full/handbook-v12-full.md` | Everything in one file, for tools that accept very long input |
 | `tools/autorun.py` | Hands-off runner: paper in, PDFs out |
+| `tools/level3_to_pdf.py`, `level3/` | Turn a text-only (Level 3) reply, e.g. from the Gemini app, into the two PDFs; on a phone, commit the reply to `level3/` and the *Level 3 → PDF* workflow returns them |
 | `books/` | Textbook reference packs (notation, sign conventions, standard figures; no copied text) and links to openly licensed books; see [`books/INDEX.md`](books/INDEX.md). Phase 1 checks it first |
 | `docs/EVALUATION.md` | How to test whether a prompt change really improves accuracy |
 | `prompt/launcher.md` | 1.5k-character prompt that makes the app open the full prompt from its link (for phones) |

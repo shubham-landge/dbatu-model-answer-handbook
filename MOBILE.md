@@ -30,6 +30,7 @@ Mobile page with copy buttons: **https://shubham-landge.github.io/dbatu-model-an
 **Gemini (Gem)**
 1. gemini.google.com → Gems → New Gem. Instructions: paste `prompt/launcher.md`. Add `core-v12.md` as a file.
 2. Phone: Gemini app → the Gem → attach the photo → `start`.
+3. The Gemini app has no code execution, so it replies with the scripts as text (Level 3), not PDFs. To get the PDFs: github.com → this repo → `level3/` → Add file → Create new file → paste the whole reply → Commit. Then Actions → *Level 3 → PDF* → the run → Artifacts. See [level3/README.md](level3/README.md).
 
 ## C. Set up GitHub Actions once
 1. Get an API key at console.anthropic.com.

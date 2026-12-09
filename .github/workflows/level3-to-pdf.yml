@@ -1,0 +1,46 @@
+name: Level 3 → PDF
+
+# Turns a text-only (Level 3) reply from Gemini/ChatGPT/Claude into ScriptN_source.pdf and ScriptN_2up.pdf.
+# From a phone: github.com → this repo → level3/ → Add file → Create new file → paste the reply →
+# name it e.g. uhv-w2026.md → Commit. Then Actions → "Level 3 → PDF" → the run → Artifacts.
+# No API key and no cost. The repository is public, so the pasted reply is public too.
+on:
+  push:
+    paths: ["level3/**.md"]
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Reply file in this repo, e.g. level3/uhv-w2026.md"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown pymupdf
+      - name: Convert
+        env:
+          FILE: ${{ inputs.file }}
+        run: |
+          if [ -n "$FILE" ]; then files="$FILE"; else
+            files=$(git diff --name-only HEAD~1 HEAD -- 'level3/*.md' | grep -v README.md || true); fi
+          [ -n "$files" ] || { echo "No reply file changed."; exit 0; }
+          for f in $files; do
+            [ -f "$f" ] || continue
+            python3 tools/level3_to_pdf.py "$f" --out "pdf-out/$(basename "$f" .md)"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-answer-pdfs
+          path: pdf-out/
+          if-no-files-found: warn
