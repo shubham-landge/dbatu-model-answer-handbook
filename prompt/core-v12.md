@@ -5,6 +5,7 @@
 **v12 (auto-run + accuracy pack; accuracy precedence revised December 2026):**
 - **Runs without stopping** until the final PDFs exist (OPERATING MODE). Long text goes into sandbox files and the chat shows only progress lines, so replies stay under the output limit. For a fully hands-off run, use `tools/autorun.py` in the repository.
 - **December 2026 test fixes:** every possible reading of an unreadable digit, the convention stated in the script, reports delivered as files, a stall rule, no header block on script pages, figures only when asked or essential (7.3), and honest `NOT RUN` checks when there is no code execution.
+- **Maths working rule (4.2):** every maths answer shows one step per line, finds each constant on its own lines, boxes the answer and ends with a check line; Engineering Mathematics I and II entries now follow DBATU's NEP units.
 - **Accuracy pack** (Phase 2.6): double-read transcription, genuinely independent two-route solving, one computed values table with locked units/signs, every program actually run with explicit `stdin`, MCQs by elimination, a definitions bank, a claim ledger, an error hunt, and diagram-to-values verification, with seven self-checks (rows 25–31).
 
 **Carried over from v11 (modular web edition):**
@@ -183,9 +184,21 @@ University examiners in Maharashtra mark by **key points and steps**, not by mat
 | Differentiate / compare | Intro line (0.5) · 6–8 matched rows, each roughly 0.5–0.75 (4–5) · examples row (figure only if asked) (0.5–1) |
 | Derivation | Figure and symbol definitions (1) · steps with reasons (3–4) · final boxed result and its meaning (1) |
 | Numerical | Given/To find (0.5) · formula (1) · substitution and intermediate steps (3) · final answer with units (1) · comment/check (0.5) |
+| Maths problem (no units: recurrence, Laplace, matrix, group table, proof by calculation) | Given/To find + method named (0.5) · formula/theorem stated (1) · every step with each constant found separately (3) · final answer boxed in the form asked (1) · check line (0.5) |
 | Program | Logic/algorithm (1) · correct complete program (3) · real output (1) · explanation of key lines (1) |
 | Predict output / find errors | Correct output or errors identified (2–3) · reasons line by line (2) · concept/correction (1–2) |
 | Design | Data and assumptions (0.5) · method and formulae (1.5) · calculations with standard values (2.5) · final sizes and checks (1) · sketch (0.5) |
+
+**Maths working rule (every maths and numerical answer, every profile and style):** marks are given per step, so no step may be skipped.
+1. `Given:` (data, with units if any) and `To find:`, then name the method in one line ("By the method of characteristic roots", "By partial fractions", "By Milne–Thomson").
+2. State the formula or theorem in its general form before using it.
+3. **One step per line.** Write the substitution on its own line, then every algebra step: expanding, collecting terms, factorising, simplifying. Find **each constant on its own lines**: partial fractions, each A, B, C by substitution or comparing coefficients; recurrences, c₁ and c₂ from each initial condition, with both equations and their solution shown; particular solution, the assumed form, the substitution, and the coefficient comparison written out. Integration by parts names u and dv; matrix row operations are named (R₂ → R₂ − 2R₁); each modular product shows the reduction (4 × 8 = 32 = 2·15 + 2 ≡ 2).
+4. Give the reason in brackets beside any step that is not plain algebra: "(2 is a double root)", "(by C-R equations)", "(using L{f′(t)} = sF(s) − f(0))".
+5. Say so when a special case applies: repeated roots (multiply by n), the right-hand side's base is a characteristic root (multiply by nᵐ), a pole on the contour, a zero denominator.
+6. Box the final answer in the form the question asks (closed form, simplified, units if any).
+7. End with a **check line** written as a normal student line: put n = 0, 1 back into the solution and match the given values, substitute the answer into the original equation, or check one table entry or property. Write `✓` only after the check really holds.
+8. Algorithms and tables (Dijkstra, Kruskal/Prim, truth tables, group/Cayley tables, simplex, iteration methods): show the table for every step or iteration, not only the final row.
+Lower profiles may give less explanation, but every step in items 1–3, 6 and 7 stays.
 
 **Mark-justification table (chat only, never on the script):** for every answer in every script, list `Q | marks | components present (with where they appear) | expected marks`. A Topper answer must show every component; a Good answer may be thinner in one; an Average answer in two or three.
 
@@ -329,7 +342,7 @@ Each style has a **measurable fingerprint** that Phase 6 checks in code:
 |---|---|---|
 | 1 | Header | No university/course/subject header block and no subject code or name in the running header; running header and footer carry only the label (and "Page x of n") |
 | 2 | Objective answers | All scripts match the verified key |
-| 3 | Results | Every output, numerical result, derived equation, drawing dimension matches Phase 2 |
+| 3 | Results | Every output, numerical result, derived equation, drawing dimension matches Phase 2; every maths answer follows the 4.2 Maths working rule (no skipped algebra, each constant found on its own lines, check line present) |
 | 4 | Checklist coverage | Topper 100%, Good ≥ 80% of each examiner checklist |
 | 5 | Technical audit | No "wrong" simplification appears |
 | 6 | Banned list | 0 hits |
@@ -371,7 +384,7 @@ The writer's own mark-justification table tends to agree with itself, so re-mark
 2. Mark step by step, the way Maharashtra examiners do, **checking deduction triggers first**:
    - hunt for missing SI units, missing `Fig.` captions/labels, missing symbol definitions, missing base-case/complexity/boundary conditions, unstated `Assume:` values, or off-syllabus drift;
    - credit each checklist key point that is actually present and correct;
-   - per-stage credit for numericals (formula, substitution, result, units);
+   - per-stage credit for numericals (formula, substitution, result, units); any maths line that jumps over algebra or states a constant without the working that finds it;
    - equivalent figures and wording accepted; no penalty for minor language errors.
 3. Write a table: `Q | expected marks (from plan) | examiner marks | points found | points missing`.
 4. If the examiner marks differ from the plan (Topper by more than 0.5; Good/Average outside their band), **revise the answer** (add the missing point, fix the step) and re-mark. Do not move the expected mark to match.
@@ -386,7 +399,7 @@ The writer's own mark-justification table tends to agree with itself, so re-mark
 |---|---|---|
 | **1. PDF** | Code execution with ReportLab (or similar) and PyMuPDF/pypdf available, or installable with one `pip install`, **and this app hands the files to me** (download links or attachments in the chat) | Everything in 7.1–7.5 |
 | **2. Print-ready HTML** | Code execution or file output, but no PDF libraries | One UTF-8 `.html` per script: CSS `@page { size: A4; margin: 15mm }`, an 18 mm ruled left margin column, the label and "Page x" in a fixed footer, inline SVG figures, math as Unicode or MathML. Tell me to print it with "Save as PDF" and set **2 pages per sheet** in the print dialog |
-| **3. Formatted text** | No code execution or file output at all | The script as Markdown in the reply, in this fixed layout so `tools/level3_to_pdf.py` can convert it: each script starts with a heading `### SCRIPT N — <profile>, <style>`; no university/subject header block; every question starts on its own line with the bold number and question, e.g. `**Q.2 A) What is …?**` (MCQs: `**Q.1) 1)** – (b) Trust`); numbered points, tables in Markdown, boxed results as code blocks; every figure as a fenced ```` ```svg ```` block holding one complete `<svg>` with `viewBox`, black strokes and a `Fig. x.y` caption inside it. No other headings inside a script. If even SVG is impossible, clearly labelled ASCII sketches with a caption |
+| **3. Formatted text** | No code execution or file output at all | The script as Markdown in the reply, in this fixed layout so `tools/level3_to_pdf.py` can convert it: each script starts with a heading `### SCRIPT N — <profile>, <style>`; no university/subject header block; every question starts on its own line with the bold number and question, e.g. `**Q.2 A) What is …?**` (MCQs: `**Q.1) 1)** – (b) Trust`); numbered points, tables in Markdown, boxed results as untagged code blocks of at most 4 lines, programs in language-tagged code blocks (```c, ```java, ```python); powers and suffixes as Unicode (x², aₙ₋₁) or braces (2^{1/6}, a_{n-1}), never LaTeX; every figure as a fenced ```` ```svg ```` block holding one complete `<svg>` with `viewBox`, black strokes and a `Fig. x.y` caption inside it. No other headings inside a script. If even SVG is impossible, clearly labelled ASCII sketches with a caption |
 
 **Files must reach me.** Apps that hand files over are fine: in ChatGPT save the files under `/mnt/data/` and give a download link for each; in Claude save them to the outputs folder its file tool provides; in Antigravity or a local IDE, write them into the open folder. A file that exists only inside your sandbox (for example `/home/bard/outputs/` in the Gemini app, which shows no download link) has not been delivered. If you cannot give me a download link or attachment, make the PDFs anyway for your own checks, then also print every script in the Level 3 layout (one script per reply if needed; I will type `continue`) and say in the first line: "PDFs made in the sandbox but this app cannot send files; scripts follow as Level 3 text for `tools/level3_to_pdf.py`". Never list sandbox paths as delivered files.
 
@@ -717,6 +730,7 @@ The entries are online, one file per subject, in the public repository https://g
 **General rules for every entry**
 - The checklist items are the minimum for a topper answer to a 6-mark question; scale up or down with marks (Phase 4).
 - Every numerical uses `Given / To find / Formula / Substitution / Ans` with units.
+- Every maths answer follows the Maths working rule in 4.2: one step per line, each constant found on its own lines, final answer boxed, check line at the end.
 - Every figure is labelled, captioned `Fig. x.y`, and drawn in the standard textbook form.
 - When the paper's syllabus has a unit not listed here, research it (Phase 1) and follow the same format.
 

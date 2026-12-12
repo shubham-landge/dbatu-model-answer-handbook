@@ -44,6 +44,8 @@ ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
 li { margin: 1pt 0; }
 pre { font-family: "DejaVu Sans Mono", "Courier New", monospace; font-size: 9.5pt; white-space: pre-wrap;
       border-left: 1.2pt solid #999; padding-left: 6pt; break-inside: avoid; }
+.boxed { display: inline-block; border: 1pt solid #000; padding: 3pt 8pt; margin: 3pt 0 8pt;
+         font-weight: bold; break-inside: avoid; }
 figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
 figure svg { max-width: 100%; height: auto; }
 hr { display: none; }
@@ -90,6 +92,32 @@ def inline_math(s: str) -> str:
     return re.sub(r"\$([^$\n]{1,80})\$", fix, s)
 
 
+def braces_math(t: str) -> str:
+    """x^{1/3} -> x<sup>1/3</sup>, a_{n-1} -> a<sub>n-1</sub> in plain text (one nesting level)."""
+    t = re.sub(r"\^\{((?:[^{}]|\{[^{}]*\})*)\}", lambda x: f"<sup>{x.group(1)}</sup>", t)
+    t = re.sub(r"_\{((?:[^{}]|\{[^{}]*\})*)\}", lambda x: f"<sub>{x.group(1)}</sub>", t)
+    return t
+
+
+def boxes_and_powers(md: str) -> str:
+    """Untagged fenced blocks of up to 4 lines are boxed results (serif, full border);
+    tagged blocks (```c, ```java …) and longer blocks stay as code. Powers in braces are
+    converted everywhere except inside code."""
+    import html
+    out, pos = [], 0
+    for m in re.finditer(r"```([^\n`]*)\n(.*?)```", md, flags=re.S):
+        out.append(braces_math(md[pos:m.start()]))
+        lang, body = m.group(1).strip(), m.group(2).rstrip("\n")
+        if not lang and len(body.splitlines()) <= 4:
+            inner = "<br>".join(braces_math(html.escape(l)) for l in body.splitlines())
+            out.append(f'\n\n<div class="boxed">{inner}</div>\n\n')
+        else:
+            out.append(m.group(0))
+        pos = m.end()
+    out.append(braces_math(md[pos:]))
+    return "".join(out)
+
+
 def script_html(md_text: str, title: str) -> str:
     import markdown
     md_text = re.sub(r"\[cite:[^\]]*\]", "", md_text)
@@ -113,7 +141,7 @@ def script_html(md_text: str, title: str) -> str:
                 lines.append('\n<div class="pb"></div>\n')
             last_main, seen_q = m.group(1), True
         lines.append(ln)
-    body = markdown.markdown(inline_math("\n".join(lines)), extensions=["tables", "fenced_code", "sane_lists"])
+    body = markdown.markdown(boxes_and_powers(inline_math("\n".join(lines))), extensions=["tables", "fenced_code", "sane_lists"])
 
     # question number into the margin column, once per label
     last = {"q": None}

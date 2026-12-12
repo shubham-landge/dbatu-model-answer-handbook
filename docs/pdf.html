@@ -42,6 +42,7 @@
     #sheet th, #sheet td { border:0.6pt solid #000; padding:2pt 5pt; vertical-align:top; text-align:left; }
     #sheet th { background:#f0f0f0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     #sheet ul, #sheet ol { margin:0 0 6pt; padding-left:18pt; }
+    #sheet .boxed { display:inline-block; border:1pt solid #000; padding:3pt 8pt; margin:3pt 0 8pt; font-weight:bold; break-inside:avoid; }
     #sheet pre { font:9.5pt "DejaVu Sans Mono","Courier New",monospace; white-space:pre-wrap; border-left:1.2pt solid #999; padding-left:6pt; break-inside:avoid; }
     #sheet figure { margin:6pt 0 10pt; text-align:center; break-inside:avoid; }
     #sheet figure svg { max-width:100%; height:auto; }
@@ -97,6 +98,25 @@ function splitScripts(text) {
   });
 }
 
+function bracesMath(t) {
+  return t.replace(/\^\{((?:[^{}]|\{[^{}]*\})*)\}/g, (_, a) => `<sup>${a}</sup>`)
+          .replace(/_\{((?:[^{}]|\{[^{}]*\})*)\}/g, (_, a) => `<sub>${a}</sub>`);
+}
+// Untagged fenced blocks of up to 4 lines are boxed results; tagged or longer blocks stay as code.
+function boxesAndPowers(md) {
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  let out = "", pos = 0;
+  for (const m of md.matchAll(/```([^\n`]*)\n([\s\S]*?)```/g)) {
+    out += bracesMath(md.slice(pos, m.index));
+    const lang = m[1].trim(), body = m[2].replace(/\n+$/, "");
+    if (!lang && body.split("\n").length <= 4)
+      out += `\n\n<div class="boxed">${body.split("\n").map(l => bracesMath(esc(l))).join("<br>")}</div>\n\n`;
+    else out += m[0];
+    pos = m.index + m[0].length;
+  }
+  return out + bracesMath(md.slice(pos));
+}
+
 function scriptHtml(md) {
   md = md.replace(/\[cite:[^\]]*\]/g, "").replace(/^[ \t]*>.*$\n?/gm, "");
   md = md.replace(/\n(?=[ \t]*\(?(?:[ivx]{1,4}|[a-h])\)\s)/g, "\n\n");
@@ -110,7 +130,7 @@ function scriptHtml(md) {
     if (m) { if (seen && m[1] !== last) out.push('\n<div class="pb"></div>\n'); last = m[1]; seen = true; }
     out.push(ln);
   }
-  let html = marked.parse(out.join("\n"));
+  let html = marked.parse(boxesAndPowers(out.join("\n")));
   let lastQ = null;
   html = html.replace(/<p><strong>\s*(Q\.?\s*\d+\s*\)?(?:\s*[A-C]\))?)\s*/g, (_, label) => {
     const key = label.replace(/\s+/g, ""); const show = key === lastQ ? "" : label.trim(); lastQ = key;
